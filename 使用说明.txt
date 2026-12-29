@@ -1,0 +1,26 @@
+「辛苦一年，加个鸡腿！」1228 AI 绝活大会活动回顾网页 — 代码包说明
+
+一、直接部署（不用装环境）
+  压缩包里的 dist/ 是已经构建好并验证过的静态产物（JS/CSS/字体/照片/视频齐全）。
+  直接把 dist/ 里的所有内容上传到任意静态托管（Nginx、GitHub Pages、Vercel 静态目录、对象存储等）即可打开。
+  本地想直接看 dist/ 效果，进入 dist 目录运行：
+      python3 -m http.server 8080
+  然后浏览器打开 http://localhost:8080
+
+二、源码修改与开发
+  环境：Node.js 18+（建议 Node 20+）
+      npm install        # 安装依赖
+      npm run dev        # 本地开发预览（默认 http://localhost:3000）
+      npm run build      # 生产构建，产物输出到 dist/
+  注意：package.json 的 build 脚本会先把构建产物输出到系统临时目录，再由 scripts/sync-dist.mjs 校验并同步到 dist/（这是为了避开云同步盘构建丢文件的坑）。如果在本地 Windows 上构建报路径权限问题，也可以直接运行 npx vite build 生成 dist/。
+
+三、目录说明
+  index.html            页面入口与字体引用
+  src/App.tsx           页面结构与模块组装
+  src/App.css           全部视觉样式（酒红夜空、像素风、响应式）
+  src/data/recap.ts     现场时间轴、11 组作品、13 个工具、链接数据
+  src/data/galaxy.ts    43 位同桌创作者名单与主页链接、豆包工作夸夸金句、领奖照片、活动数据
+  src/components/       弹幕、43 人交互星系、3D 作品轮转、照片时间轴、烟花画布、数据计数板
+  public/media/         全部本地图片、H.264 视频、联合 logo、花字
+  public/fonts/pixel/   缝合像素字体（Fusion Pixel，MIT / OFL-1.1 开源许可，见目录内 LICENSE.txt）
+  CREDITS.md            素材来源与版权说明
