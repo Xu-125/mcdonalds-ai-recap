@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 
 const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
+
+const DURATION = 62;
+const END_POS = 0.58;
 
 const ALBUM = {
   hangzhou: 'https://m.alltuu.com/album/a435ad1120fe1198f3f93c400eba08f3/?menu=live',
@@ -75,10 +78,18 @@ const CHAPTERS: Chapter[] = [
   },
 ];
 
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
 export default function FinaleCredits() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const reelRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ startY: number; startProgress: number; travel: number } | null>(null);
+  const progressRef = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [runKey, setRunKey] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [metrics, setMetrics] = useState<{ vh: number; h: number } | null>(null);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -98,6 +109,10 @@ export default function FinaleCredits() {
   }, [runKey]);
 
   const replay = () => {
+    progressRef.current = 0;
+    setProgress(0);
+    setDragging(false);
+    dragRef.current = null;
     setPlaying(false);
     setRunKey((k) => k + 1);
     window.requestAnimationFrame(() => {
@@ -105,20 +120,87 @@ export default function FinaleCredits() {
     });
   };
 
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    const target = e.target as HTMLElement;
+    if (target.closest('a, button, .finale-dock')) return;
+    if (e.pointerType !== 'mouse' && !target.closest('.cinema-drag-handle')) return;
+    const root = rootRef.current;
+    const reel = reelRef.current;
+    if (!root || !reel) return;
+
+    const vh = root.clientHeight;
+    const h = reel.offsetHeight || 1;
+    const travel = vh * (1 - END_POS) + h;
+    let ty = vh;
+    const currentTransform = window.getComputedStyle(reel).transform;
+    if (currentTransform && currentTransform !== 'none') {
+      try {
+        ty = new DOMMatrixReadOnly(currentTransform).m42;
+      } catch {
+        ty = vh;
+      }
+    }
+    const startProgress = clamp01((vh - ty) / travel);
+    dragRef.current = { startY: e.clientY, startProgress, travel };
+    progressRef.current = startProgress;
+    setMetrics({ vh, h });
+    setProgress(startProgress);
+    setDragging(true);
+    setPlaying(true);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* ignore */
+    }
+    e.preventDefault();
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag) return;
+    const next = clamp01(drag.startProgress - (e.clientY - drag.startY) / drag.travel);
+    progressRef.current = next;
+    setProgress(next);
+  };
+
+  const endDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    setProgress(progressRef.current);
+    setDragging(false);
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const reelStyle: CSSProperties = dragging && metrics
+    ? {
+        transform: `translate(-50%, ${metrics.vh - (metrics.vh * (1 - END_POS) + metrics.h) * progress}px)`,
+        animation: 'none',
+      }
+    : { animationDelay: `-${progress * DURATION}s` };
+
   return (
-    <div ref={rootRef} className={`cinema ${playing ? 'is-playing' : ''}`}>
+    <div
+      ref={rootRef}
+      className={`cinema ${playing ? 'is-playing' : ''} ${dragging ? 'is-dragging' : ''}`}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+    >
       <div className="cinema-spotlight" aria-hidden="true" />
       <div className="cinema-vignette" aria-hidden="true" />
+      <div className="cinema-intro">
+        <p className="cr-eyebrow pixel">2026 → 2027 · AI 绝活大会 2026 片尾</p>
+        <h2 className="pixel">请别走开，和我们一起看看<br /><span>这一年，我们走过了哪些路。</span></h2>
+      </div>
       <div className="cinema-window">
-        <div className="cinema-reel" key={runKey}>
-          <div className="cr-block cr-open">
-            <p className="cr-eyebrow pixel">2026 → 2027</p>
-            <h2 className="pixel">请别离开，<br />和我们一起看看<br /><span>这一年，我们走过了哪些路。</span></h2>
-            <p className="cr-sub pixel">AI 绝活大会 · 2026 片尾</p>
-          </div>
-
-          <span className="cr-rule" aria-hidden="true" />
-
+        <div ref={reelRef} className="cinema-reel" key={runKey} style={reelStyle}>
           {CHAPTERS.map((c) => (
             <div className="cr-block cr-chapter" key={`${c.date}-${c.city}`}>
               <div className="cr-chapter-head">
@@ -171,6 +253,10 @@ export default function FinaleCredits() {
             <p className="cr-fin pixel">— 完 —</p>
           </div>
         </div>
+      </div>
+      <div className="cinema-drag-handle pixel" role="button" aria-label="按住拖动片尾字幕">
+        <span className="cinema-drag-icon" aria-hidden="true">↕</span>
+        {dragging ? '松手继续自动滚动' : '按住拖动查看'}
       </div>
       <button type="button" className="cinema-replay pixel" onClick={replay} aria-label="重播片尾字幕">重播片尾 ↺</button>
     </div>
