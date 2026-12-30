@@ -16,6 +16,8 @@ import PixelBurst from './components/PixelBurst';
 import TalksVisual from './components/TalksVisual';
 import FloatingDrumsticks from './components/FloatingDrumsticks';
 import VoteChart from './components/VoteChart';
+import StatsBoard from './components/StatsBoard';
+import FinaleFireworks from './components/FinaleFireworks';
 import './App.css';
 
 const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
@@ -376,6 +378,7 @@ export function App() {
                 <cite>开场 · 现场</cite>
               </div>
             </div>
+            <div className="day-stats reveal"><StatsBoard /></div>
             <PhotoTimeline onOpen={(items, index) => setLightbox({ items, index })} />
             <div className="day-film">
               <video ref={filmVideoRef} className="day-film-video" src={media('roundtable-film.mp4')} muted loop playsInline preload="metadata" aria-label="AI 绝活大会圆弧宣传片" />
@@ -511,6 +514,7 @@ export function App() {
 
       <footer className="finale">
         <PixelSky />
+        <FinaleFireworks />
         <div className="container finale-inner">
           <div className="finale-content">
             <p className="finale-date pixel">2026 → 2027</p>

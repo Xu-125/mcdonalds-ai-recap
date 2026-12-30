@@ -238,6 +238,9 @@ export default function YearRouteMap() {
               <circle key={i} cx={x} cy={y} r="0.72" className={i % 17 === 0 ? 'is-twinkle' : undefined} />
             ))}
           </g>
+          <ellipse className="yrm-orbit yrm-orbit--a" cx="588" cy="300" rx="152" ry="96" />
+          <ellipse className="yrm-orbit yrm-orbit--b" cx="588" cy="300" rx="108" ry="68" />
+          <path className="yrm-route-halo" d={ROUTE} />
           <path id="yrm-route-path" className="yrm-route" d={ROUTE} pathLength={1} />
           <circle className="yrm-comet" r="3.6">
             <animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto">

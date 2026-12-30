@@ -56,38 +56,38 @@ const OPEN_MICS = [
   {
     no: '01',
     photo: 'live_openmic_t46.webp',
-    title: '有时好的 AI 产品，不必让人知道它是 AI',
-    speaker: '詹子扬 · Table for Six',
     big: '10 万+',
     unit: '月活',
-    small: '2 个非技术人 · 1 周做出初版',
+    hook: '好的 AI 产品，不必让人知道它是 AI',
+    sub: '2 个非技术人，1 周做出初版',
+    speaker: '詹子扬 · Table for Six',
   },
   {
     no: '02',
     photo: 'live_openmic_fanhan.webp',
-    title: '如何毫不费力地追上 AI 的发展',
-    speaker: '泛函 · AI 猎头',
     big: '90%',
     unit: '招聘自动化',
-    small: '日回 300–500 条私信',
+    hook: '日回 300–500 条私信',
+    sub: '别堆「三省六部制」，先跑通业务线',
+    speaker: '泛函 · AI 猎头',
   },
   {
     no: '03',
     photo: 'live_openmic_esther.webp',
-    title: 'AI 如何让我们成为理想中的大人',
-    speaker: 'Esther不二 & 蔡不菜',
     big: '3万→10万',
     unit: '小红书粉丝',
-    small: '两个前同事裸辞做内容',
+    hook: '两个前同事，先后裸辞做内容',
+    sub: '创造环境、真实生活、固定搭档',
+    speaker: 'Esther不二 & 蔡不菜',
   },
   {
     no: '04',
     photo: 'live_openmic_laohu.webp',
-    title: '最会用 AI 的普通人',
-    speaker: '胡宏基（老胡）',
     big: '57 件',
     unit: '反诈 AIGC 作品',
-    small: '69 元入坑 · 带 100+ 学生',
+    hook: '69 元入坑，带 100+ 学生',
+    sub: '前货拉拉司机 · 最会用 AI 的普通人',
+    speaker: '胡宏基（老胡）',
   },
 ];
 
@@ -180,17 +180,19 @@ export default function TalksVisual() {
 
         <div className="openmic-visual-grid">
           {OPEN_MICS.map((m, i) => (
-            <article className="openmic-visual reveal" key={m.no} style={{ '--d': `${i * 80}ms` } as CSSProperties}>
-              <img src={media(m.photo)} alt={m.title} />
-              <div className="openmic-visual-shade" aria-hidden="true" />
-              <span className="openmic-visual-no pixel">{m.no}</span>
+            <article className="openmic-visual openmic-visual--clean reveal" key={m.no} style={{ '--d': `${i * 80}ms` } as CSSProperties}>
+              <div className="openmic-photo">
+                <img src={media(m.photo)} alt={m.hook} />
+                <span className="openmic-visual-no pixel">{m.no}</span>
+                <span className="openmic-photo-tag pixel">鸡腿麦克风</span>
+              </div>
               <div className="openmic-visual-copy">
-                <h4>{m.title}</h4>
                 <div className="openmic-visual-metric">
                   <strong className="pixel">{m.big}</strong>
                   <span>{m.unit}</span>
                 </div>
-                <p>{m.small}</p>
+                <h4>{m.hook}</h4>
+                <p>{m.sub}</p>
                 <cite>{m.speaker}</cite>
               </div>
             </article>
