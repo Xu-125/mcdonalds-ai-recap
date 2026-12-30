@@ -2,14 +2,77 @@ import { useEffect, useRef, useState } from 'react';
 
 const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
 
-const FLASHBACKS = [
-  { time: '13:00', text: '麦当劳二楼，电脑和人都陆续到位', src: 'live_venue_mcd.webp', video: false },
-  { time: '14:50', text: '五位联创，把 AI 聊到「能交付」', src: 'live_roundtable_5.webp', video: false },
-  { time: '15:30', text: '老胡一开口，全场都热了', src: 'live_openmic_laohu.webp', video: false },
-  { time: '16:40', text: '100 分钟，围着一只羊开造', src: 'live_hackathon_pano.webp', video: false },
-  { time: '18:30', text: '举起鸡腿牌，投出最多鸡腿', src: 'live_voting_peak.webp', video: false },
-  { time: '20:00', text: '2026 最后一个周一，全员通关', src: 'all-clear-group.webp', video: false },
-  { time: '豆姐', text: '辛苦一年，加个鸡腿', src: 'mascot-poster.webp', video: true },
+const ALBUM = {
+  hangzhou: 'https://m.alltuu.com/album/a435ad1120fe1198f3f93c400eba08f3/?menu=live',
+  beijing: 'https://m.alltuu.com/album/3fb397402a1fa032a76f2e60edc5eb6d/?from=qrCode&menu=live',
+  shanghai0801: 'https://m.alltuu.com/album/49fb690df84619e54a4a84d15081246b/?from=qrCode&menu=live',
+  shanghai1228: 'https://m.alltuu.com/album/9fd2d35baaebb64affd5345c80ef92b9/?from=qrCode&menu=live',
+};
+
+type Chapter = {
+  date: string;
+  city: string;
+  title: string;
+  meta: string;
+  album: string;
+  layout: 'strip' | 'quad';
+  photos: { src: string; caption: string }[];
+};
+
+const CHAPTERS: Chapter[] = [
+  {
+    date: '07.12',
+    city: '杭州',
+    title: '台风天，297 个人赶来',
+    meta: '60 位现场加入 · 24 组一起共创',
+    album: ALBUM.hangzhou,
+    layout: 'strip',
+    photos: [
+      { src: 'flash-hz-group.webp', caption: '杭州场全员合影' },
+      { src: 'flash-hz-tables.webp', caption: '297 个人坐满会场' },
+      { src: 'flash-hz-friends.webp', caption: '新朋友，也是老朋友' },
+    ],
+  },
+  {
+    date: '07.25',
+    city: '北京',
+    title: '1095 人报名，628 人到场',
+    meta: '52 张桌 · 90 分钟 · 44 件作品',
+    album: ALBUM.beijing,
+    layout: 'strip',
+    photos: [
+      { src: 'flash-bj-wide.webp', caption: '628 个人，坐满会场' },
+      { src: 'flash-bj-cheer.webp', caption: '举手的瞬间' },
+      { src: 'flash-bj-family.webp', caption: '北京场全家福' },
+    ],
+  },
+  {
+    date: '08.01',
+    city: '上海',
+    title: '50 个人，关起门聊了一个下午',
+    meta: '4 个主题 · 5 个小时 · 500+ 张照片',
+    album: ALBUM.shanghai0801,
+    layout: 'strip',
+    photos: [
+      { src: 'flash-sh0801-hall.webp', caption: '50 个人，关起门来聊' },
+      { src: 'flash-sh0801-roundtable.webp', caption: '4 个主题，聊了 5 个小时' },
+      { src: 'flash-sh0801-talk.webp', caption: '聊到忘了时间' },
+    ],
+  },
+  {
+    date: '12.28',
+    city: '上海',
+    title: '40 多位 Builder，把下午过成了节日',
+    meta: '6 小时妙记 · 100 分钟开造 · 11 组作品',
+    album: ALBUM.shanghai1228,
+    layout: 'quad',
+    photos: [
+      { src: 'live_venue_mcd.webp', caption: '13:00 麦当劳二楼，电脑和人都陆续到位' },
+      { src: 'live_roundtable_5.webp', caption: '14:50 五位联创，把 AI 聊到「能交付」' },
+      { src: 'live_hackathon_pano.webp', caption: '16:40 100 分钟，围着一只羊开造' },
+      { src: 'all-clear-group.webp', caption: '20:00 2026 最后一个周一，全员通关' },
+    ],
+  },
 ];
 
 export default function FinaleCredits() {
@@ -50,25 +113,38 @@ export default function FinaleCredits() {
         <div className="cinema-reel" key={runKey}>
           <div className="cr-block cr-open">
             <p className="cr-eyebrow pixel">2026 → 2027</p>
-            <h2 className="pixel">辛苦一年，<br />给自己加个鸡腿。</h2>
+            <h2 className="pixel">请别离开，<br />和我们一起看看<br /><span>这一年，我们走过了哪些路。</span></h2>
             <p className="cr-sub pixel">AI 绝活大会 · 2026 片尾</p>
           </div>
 
           <span className="cr-rule" aria-hidden="true" />
 
-          {FLASHBACKS.map((f, i) => (
-            <figure className="cr-memory" key={`${f.time}-${i}`}>
-              {f.video ? (
-                <video className="cr-memory-video" src={media('doubao-mascot.mp4')} poster={media(f.src)} autoPlay muted loop playsInline preload="metadata" />
-              ) : (
-                <img src={media(f.src)} alt={f.text} />
-              )}
-              <figcaption>
-                <span className="pixel">{f.time}</span>
-                <p>{f.text}</p>
-              </figcaption>
-            </figure>
+          {CHAPTERS.map((c) => (
+            <div className="cr-block cr-chapter" key={`${c.date}-${c.city}`}>
+              <div className="cr-chapter-head">
+                <p className="cr-chapter-date pixel">{c.date} · {c.city}</p>
+                <h3 className="pixel">{c.title}</h3>
+                <p className="cr-chapter-meta">{c.meta}</p>
+                <a className="cr-album pixel" href={c.album} target="_blank" rel="noreferrer">云相册 ↗</a>
+              </div>
+              <div className={`cr-strip ${c.layout === 'quad' ? 'cr-strip--quad' : ''}`}>
+                {c.photos.map((p) => (
+                  <figure className="cr-shot" key={p.src}>
+                    <img src={media(p.src)} alt={p.caption} />
+                    <figcaption>{p.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
           ))}
+
+          <figure className="cr-memory cr-memory--mascot">
+            <video className="cr-memory-video" src={media('doubao-mascot.mp4')} poster={media('mascot-poster.webp')} autoPlay muted loop playsInline preload="metadata" />
+            <figcaption>
+              <span className="pixel">豆姐</span>
+              <p>辛苦一年，加个鸡腿</p>
+            </figcaption>
+          </figure>
 
           <span className="cr-rule" aria-hidden="true" />
 
@@ -90,7 +166,7 @@ export default function FinaleCredits() {
           <div className="cr-roll">
             <p><span>豆包工作</span> × <span>AI 绝活大会</span></p>
             <p>全程由豆包工作提供创作支持</p>
-            <p>现场影像 · 来自 1228 的每一个你</p>
+            <p>现场影像 · 来自 2026 四场现场的你</p>
             <p>BGM · 《这年绝活同行》</p>
             <p className="cr-fin pixel">— 完 —</p>
           </div>
