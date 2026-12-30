@@ -340,7 +340,7 @@ export function App() {
                   </div>
                 </article>
                 <article className="ag-msg reveal">
-                  <img src={media('avatar-bamboo-aizhuzishuo.webp')} alt="" />
+                  <img src={media('avatar-bamboo-v2.webp')} alt="" />
                   <div>
                     <span className="ag-msg-name">AI 竹子说</span>
                     <p>“你们的活动<em>办得好</em> hhh”</p>

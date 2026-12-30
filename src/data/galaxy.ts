@@ -58,7 +58,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 6,
     "name": "车车chat",
     "fullName": "车车 chat",
-    "avatar": "u-planet-1.webp",
+    "avatar": "avatar-cheche-chat.webp",
     "url": "https://weixin.qq.com/sph/AlGF9TBZF",
     "platform": "视频号",
     "tag": ""
@@ -94,7 +94,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 10,
     "name": "甜菜火烧",
     "fullName": "甜菜火烧",
-    "avatar": "p-p-tiancai.webp",
+    "avatar": "avatar-tiancai-huoshao.webp",
     "url": "https://www.xiaohongshu.com/user/profile/591410045e87e7686f8f8aaf",
     "platform": "小红书",
     "tag": ""
@@ -103,7 +103,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 11,
     "name": "AI竹子说",
     "fullName": "AI 竹子说",
-    "avatar": "avatar-bamboo-aizhuzishuo.webp",
+    "avatar": "avatar-bamboo-v2.webp",
     "url": "https://space.bilibili.com/473990725",
     "platform": "B站",
     "tag": "一等奖 G10 成员"
@@ -112,7 +112,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 12,
     "name": "光斑邮差",
     "fullName": "光斑邮差",
-    "avatar": "u-planet-2.webp",
+    "avatar": "avatar-guangban-youcha.webp",
     "url": "https://www.xiaohongshu.com/user/profile/64a7c2570000000025037788",
     "platform": "小红书",
     "tag": ""
@@ -139,7 +139,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 15,
     "name": "GenAI共生人",
     "fullName": "GenAI 共生人",
-    "avatar": "u-gongsheng.webp",
+    "avatar": "avatar-genai-gongsheng.webp",
     "url": "https://mp.weixin.qq.com/s/cskedCNdLJKcd43ti0SHPg",
     "platform": "公众号",
     "tag": ""
@@ -148,7 +148,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 16,
     "name": "摸鱼小李",
     "fullName": "摸鱼小李",
-    "avatar": "avatar-moyu-xiaoli.webp",
+    "avatar": "avatar-moyu-v2.webp",
     "url": "https://www.woshipm.com/u/1684609",
     "platform": "产品经理社区",
     "tag": "圆桌 · 蓝皮书联创"
@@ -193,7 +193,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 21,
     "name": "捏捏番茄",
     "fullName": "捏捏番茄",
-    "avatar": "u-planet-3.webp",
+    "avatar": "avatar-nienie-fanqie.webp",
     "url": "https://www.douyin.com/user/MS4wLjABAAAA8HEddoRiC7edoHeoDC48MvCoZuZMcY_EPjBv551akE8",
     "platform": "抖音",
     "tag": ""
@@ -220,7 +220,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 24,
     "name": "Sherry小水",
     "fullName": "Sherry 小水",
-    "avatar": "avatar-sherry-xiaoshui.webp",
+    "avatar": "avatar-sherry-v2.webp",
     "url": "https://www.douyin.com/user/MS4wLjABAAAAa1f3vW_jbGkpy0koheh-KUegw_Xh7kNb-EUr-gfqS98",
     "platform": "抖音",
     "tag": "二等奖作品成员"
@@ -238,7 +238,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 26,
     "name": "蔡不菜",
     "fullName": "蔡不菜（AI 版）",
-    "avatar": "avatar-caibucai.webp",
+    "avatar": "avatar-caibucai-v2.webp",
     "url": "https://www.xiaohongshu.com/user/profile/601ed3b2000000000100a438",
     "platform": "小红书",
     "tag": "开放麦嘉宾"
@@ -247,7 +247,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 27,
     "name": "兔撕鸡大老爷",
     "fullName": "兔撕鸡大老爷",
-    "avatar": "avatar-tusiji.webp",
+    "avatar": "avatar-tusiji-v2.webp",
     "url": "https://weibo.com/u/2095858834",
     "platform": "微博",
     "tag": ""
@@ -256,7 +256,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 28,
     "name": "Table for Six",
     "fullName": "Jeff / Table for Six",
-    "avatar": "u-planet-4.webp",
+    "avatar": "avatar-jeff-tableforsix.webp",
     "url": "https://www.tableforsix.cloud/",
     "platform": "个人主页",
     "tag": ""
@@ -292,7 +292,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 32,
     "name": "张远康Stephan",
     "fullName": "张远康 Stephan",
-    "avatar": "u-zky.webp",
+    "avatar": "avatar-zhang-yuankang.webp",
     "url": "https://mp.weixin.qq.com/s/PxOijnlTrxhbXJRf7uPL-Q",
     "platform": "公众号",
     "tag": ""
@@ -319,7 +319,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 35,
     "name": "Pai阿派",
     "fullName": "Pai 阿派",
-    "avatar": "u-planet-5.webp",
+    "avatar": "avatar-pai-apai.webp",
     "url": "https://www.douyin.com/user/MS4wLjABAAAA-O8Q4f8SiqGa5RRk5QejBDbf9lLVyRPZ7dqtWi06fswL8aT-6AxxFFlhzZ96z_ct",
     "platform": "抖音",
     "tag": ""
@@ -328,7 +328,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 36,
     "name": "雷子思考笔记",
     "fullName": "雷子思考笔记",
-    "avatar": "u-planet-6.webp",
+    "avatar": "avatar-leizi-notes.webp",
     "url": "https://www.douyin.com/user/MS4wLjABAAAAniaOzi-S24eubOLyP3llgqIMtAkS5NVegI4p_8Axqf3DpDtclINk-XSlQnXsdY4V",
     "platform": "抖音",
     "tag": ""
@@ -337,7 +337,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "id": 37,
     "name": "AI变革",
     "fullName": "AI 变革",
-    "avatar": "u-aibg.webp",
+    "avatar": "avatar-ai-biange.webp",
     "url": "https://mp.weixin.qq.com/s/w6OEBnbsMiha-qC0OCKdoA",
     "platform": "公众号",
     "tag": ""

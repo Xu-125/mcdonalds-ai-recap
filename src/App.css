@@ -7191,3 +7191,22 @@ main { position: relative; z-index: 2; }
   .cinema-drag-handle { display: none; }
   .cinema-window { cursor: default; }
 }
+
+/* ===== Smooth handoff from recap body into cinema finale ===== */
+.finale--cinema {
+  background: linear-gradient(180deg, #190609 0%, #120507 28%, #0a0305 62%, #090305 100%);
+}
+.cinema-spotlight {
+  background:
+    radial-gradient(ellipse 56% 44% at 50% 26%, rgba(255, 214, 166, 0.06), transparent 68%),
+    radial-gradient(ellipse 72% 55% at 50% 105%, rgba(120, 34, 40, 0.16), transparent 74%),
+    linear-gradient(180deg, #190609 0%, #190609 8%, #160508 18%, #120507 29%, #0d0406 40%, #0a0305 50%, #0b0306 100%);
+}
+.cinema-vignette {
+  background: radial-gradient(ellipse at 50% 34%, transparent 44%, rgba(0, 0, 0, 0.52) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 5%, #000 32%);
+  mask-image: linear-gradient(180deg, transparent 0%, transparent 5%, #000 32%);
+}
+.cinema-intro {
+  background: linear-gradient(180deg, rgba(25, 6, 9, 0.86) 0%, rgba(21, 6, 9, 0.58) 46%, rgba(10, 3, 5, 0) 100%);
+}
