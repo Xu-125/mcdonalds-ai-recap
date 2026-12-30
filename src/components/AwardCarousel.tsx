@@ -7,7 +7,7 @@ const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
 
 const TITLES: Record<string, string> = {
   p1: '一织到底', p2: '豆姐星球 · 冬日奇遇', p3: '偷啃羊毛', p4: '谁是卧底 · 找羊版', p5: '咩有加班',
-  p6: '豆包羊跳一跳', p7: '凭空画，剪出羊', p8: '羊村高考', p9: '懒天', p10: '懒羊羊 × 涮羊肉', p11: '四号牌小队',
+  p6: '豆包工作羊跳一跳', p7: '凭空画，剪出羊', p8: '羊村高考', p9: '懒天', p10: '懒羊羊 × 涮羊肉', p11: '四号牌小队',
 };
 
 type Rect = [number, number, number, number, string];

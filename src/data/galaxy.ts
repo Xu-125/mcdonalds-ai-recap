@@ -214,7 +214,7 @@ export const GALAXY_PEOPLE: GalaxyPerson[] = [
     "avatar": "avatar-allen-dingxiang.webp",
     "url": "https://www.douyin.com/user/MS4wLjABAAAAmRQIaQwfcGTWqxLklx-DswH5PDACwEzXRFwSlq97C-A5pGZpCv-ksOQxXsXW-pau",
     "platform": "抖音",
-    "tag": "《豆包羊跳一跳》作者"
+    "tag": "《豆包工作羊跳一跳》作者"
   },
   {
     "id": 24,
@@ -448,7 +448,7 @@ export const AWARD_PHOTOS: { src: string; label: string; detail: string }[] = [
   {
     "src": "live_award_3rd_g6.webp",
     "label": "薯你敢想奖 · G06",
-    "detail": "《豆包羊跳一跳》 · 7 票"
+    "detail": "《豆包工作羊跳一跳》 · 7 票"
   }
 ];
 

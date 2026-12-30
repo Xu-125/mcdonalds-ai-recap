@@ -58,6 +58,12 @@ const STOPS: Stop[] = [
 
 const ROUTE = `M ${STOPS[0].x} ${STOPS[0].y} L ${STOPS[1].x} ${STOPS[1].y} L ${STOPS[2].x} ${STOPS[2].y}`;
 const RETURN_ROUTE = `M ${STOPS[2].x} ${STOPS[2].y} C ${STOPS[2].x + 14} ${STOPS[2].y - 12}, ${STOPS[3].x + 8} ${STOPS[3].y - 8}, ${STOPS[3].x} ${STOPS[3].y}`;
+const MAP_VIEW = { x: 280, y: 140, w: 600, h: 300 };
+const LOCAL_DOTS = CHINA_DOTS.filter(([x, y]) => x >= MAP_VIEW.x - 24 && x <= MAP_VIEW.x + MAP_VIEW.w + 24 && y >= MAP_VIEW.y - 24 && y <= MAP_VIEW.y + MAP_VIEW.h + 24);
+const pos = (x: number, y: number) => ({
+  left: `${((x - MAP_VIEW.x) / MAP_VIEW.w) * 100}%`,
+  top: `${((y - MAP_VIEW.y) / MAP_VIEW.h) * 100}%`,
+});
 
 export default function YearRouteMap() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -121,24 +127,32 @@ export default function YearRouteMap() {
       <div className="yrm-stats" aria-label="全年活动数据">
         <div className="yrm-stat">
           <strong className="pixel"><CountUp value={1000} /><em>+</em></strong>
-          <span>人次 · 四场合计</span>
+          <span>人次参与</span>
+          <small>四场合计</small>
         </div>
         <div className="yrm-stat">
           <strong className="pixel"><CountUp value={3} /></strong>
           <span>座城市</span>
+          <small>杭州 · 北京 · 上海</small>
         </div>
         <div className="yrm-stat">
           <strong className="pixel"><CountUp value={4} /></strong>
           <span>场活动</span>
+          <small>从台风天到年末</small>
+        </div>
+        <div className="yrm-stat">
+          <strong className="pixel"><CountUp value={106} /></strong>
+          <span>篇散场帖子</span>
+          <small>北京场笔记</small>
         </div>
       </div>
 
       <div className="yrm-map">
         <div className="yrm-map-glow" aria-hidden="true" />
-        <svg viewBox="0 0 960 600" role="img" aria-label="2026 年 AI 绝活大会走过的城市路线：杭州、北京、上海">
+        <svg viewBox={`${MAP_VIEW.x} ${MAP_VIEW.y} ${MAP_VIEW.w} ${MAP_VIEW.h}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label="2026 年 AI 绝活大会华东足迹局部地图：杭州、北京、上海，点击城市直达回顾">
           <g className="yrm-dots" aria-hidden="true">
-            {CHINA_DOTS.map(([x, y], i) => (
-              <rect key={i} x={x} y={y} width="3.3" height="3.3" />
+            {LOCAL_DOTS.map(([x, y], i) => (
+              <rect key={i} x={x} y={y} width="2.0" height="2.0" />
             ))}
           </g>
           <path id="yrm-route-path" className="yrm-route" d={ROUTE} pathLength={1} />
@@ -158,12 +172,12 @@ export default function YearRouteMap() {
           <a
             key={s.id}
             className={`yrm-pin yrm-pin--${s.labelPos} ${active >= i ? 'is-seen' : ''} ${active === i ? 'is-on' : ''}`}
-            style={{ left: `${(s.x / 960) * 100}%`, top: `${(s.y / 600) * 100}%` }}
+            style={pos(s.x, s.y)}
             href={s.url}
             target={s.url.startsWith('#') ? undefined : '_blank'}
             rel={s.url.startsWith('#') ? undefined : 'noreferrer'}
             onClick={() => pick(i)}
-            aria-label={`${s.city} ${s.date} ${s.note}，打开当时的回顾`}
+            aria-label={`${s.city} ${s.date} ${s.note}，点击直达当时回顾`}
           >
             <span className="yrm-pin-sparks" aria-hidden="true">
               {Array.from({ length: 10 }, (_, n) => (
@@ -175,11 +189,13 @@ export default function YearRouteMap() {
               <span>{s.city}</span>
               <em>{s.date}</em>
               <b>{s.tagCount}</b>
+              <i className="yrm-pin-go" aria-hidden="true">↗</i>
             </span>
           </a>
         ))}
         <span className="yrm-longitude yrm-longitude--left pixel" aria-hidden="true">2026</span>
         <span className="yrm-longitude yrm-longitude--right pixel" aria-hidden="true">AI 绝活大会</span>
+        <span className="yrm-map-hint pixel" aria-hidden="true"><i>⌖</i> 点击城市 · 直接回看现场 ↗</span>
       </div>
 
       <div className="yrm-side">

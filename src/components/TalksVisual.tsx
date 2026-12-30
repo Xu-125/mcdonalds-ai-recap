@@ -1,8 +1,34 @@
 import type { CSSProperties } from 'react';
-import CountUp from './CountUp';
 import PixelBurst from './PixelBurst';
 
 const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
+
+const JUDGMENTS = [
+  {
+    key: '从「对话」到「养 AI」',
+    quote: '把每次交互沉淀为 Skill、习惯和长期上下文——AI 的动词，正从「对话」变成「养」。',
+    by: '刘聪NLP · 圆桌',
+    tone: 'gold',
+  },
+  {
+    key: '8/10 vs 100/100',
+    quote: '个人看 8/10 的惊喜率，企业看 100/100 的稳定性；100 次里，不能漏掉那 1 次。',
+    by: '甲木 · 圆桌',
+    tone: 'red',
+  },
+  {
+    key: '向悬崖狂奔',
+    quote: '无效流程被 AI 提效，不是进步，是向悬崖狂奔；先改流程，再让 AI 接手。',
+    by: '泛函 · 开放麦',
+    tone: 'gold',
+  },
+  {
+    key: 'AI 匹配，人类见面',
+    quote: 'AI 在 24 小时里完成数千人匹配、话题卡与调度，唯独把「面对面交朋友」留给人类。',
+    by: '詹子扬 · Table for Six',
+    tone: 'red',
+  },
+];
 
 const ROUND_QUOTES = [
   {
@@ -70,27 +96,31 @@ export default function TalksVisual() {
           <h2 className="simple-title pixel">他们到底在聊什么</h2>
         </div>
 
-        <div className="talk-numbers reveal">
-          <PixelBurst className="talk-numbers-burst" count={18} />
-          <div className="talk-model-count">
-            <CountUp value={158} className="talk-big-num" />
-            <span className="talk-big-label">款主流模型</span>
-            <em>一年评测完</em>
+        <div className="talk-cognition reveal">
+          <PixelBurst className="talk-cognition-burst" count={16} />
+          <div className="talk-cognition-head">
+            <span className="talk-cognition-kicker pixel">现场 AI 判断</span>
+            <h3 className="talk-cognition-title">
+              <span>AI 正在从</span>
+              <b>「能聊」</b>
+              <i aria-hidden="true">→</i>
+              <b className="is-em">「能交付」</b>
+            </h3>
+            <p><b>5</b> 位圆桌联创 · <b>4</b> 场开放麦 · 都是真的在用 AI 做事的人</p>
           </div>
-          <div className="talk-model-split">
-            <span><b><CountUp value={76} /></b> 国外</span>
-            <i aria-hidden="true" />
-            <span><b><CountUp value={82} /></b> 国内</span>
-            <div className="talk-model-bar" aria-hidden="true">
-              <span style={{ width: '48%' }} />
-              <span style={{ width: '52%' }} />
-            </div>
-          </div>
-          <div className="talk-shift">
-            <span>AI 正在从</span>
-            <b>「能聊」</b>
-            <span className="talk-arrow" aria-hidden="true">→</span>
-            <b className="talk-shift-em">「能交付」</b>
+          <div className="talk-judgments">
+            {JUDGMENTS.map((j, i) => (
+              <article
+                className={`talk-judgment ${j.tone === 'red' ? 'is-red' : ''}`}
+                key={j.key}
+                style={{ '--d': `${i * 90}ms` } as CSSProperties}
+              >
+                <span className="talk-judgment-mark pixel" aria-hidden="true">“</span>
+                <h4 className="talk-judgment-key pixel">{j.key}</h4>
+                <blockquote>{j.quote}</blockquote>
+                <cite>{j.by}</cite>
+              </article>
+            ))}
           </div>
         </div>
 
@@ -131,7 +161,7 @@ export default function TalksVisual() {
 
         <figure className="talks-hilite reveal">
           <img src={media('live_openmic_laohu.webp')} alt="" />
-          <blockquote>“遇事不懂问豆包，满屏洋文找豆包，撞见术语弹报错——<em>干脆直接甩豆包！</em>”</blockquote>
+          <blockquote>“遇事不懂问豆包工作，满屏洋文找豆包工作，撞见术语弹报错——<em>干脆直接甩豆包工作！</em>”</blockquote>
           <figcaption>胡宏基（老胡）· 鸡腿麦克风</figcaption>
         </figure>
 

@@ -290,7 +290,7 @@ export function App() {
                 playsInline
                 preload="auto"
                 onClick={() => { heroVideoRef.current?.play().catch(() => {}); }}
-                aria-label="豆包手持鸡腿的动态形象，身后烟花绽放"
+                aria-label="豆包工作手持鸡腿的动态形象，身后烟花绽放"
               />
             </div>
           </div>
@@ -299,7 +299,7 @@ export function App() {
         <section className="prologue" id="prologue">
           <div className="container">
             <div className="prologue-head">
-              <p className="chapter-eyebrow pixel">2026 · AI 绝活大会</p>
+              <div className="prologue-brand"><JointLogo /></div>
               <h2 className="prologue-title pixel">这一年，我们走过的路</h2>
             </div>
             <YearRouteMap />
@@ -551,7 +551,7 @@ export function App() {
               loop
               playsInline
               preload="auto"
-              aria-label="豆包手持鸡腿的动态形象，身后烟花绽放"
+              aria-label="豆包工作手持鸡腿的动态形象，身后烟花绽放"
             />
           </div>
         </div>

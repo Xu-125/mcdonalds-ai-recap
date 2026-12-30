@@ -133,7 +133,7 @@ export const PHOTOS: PhotoItem[] = [
     "tag": "三等奖",
     "category": "颁奖",
     "title": "薯你敢想奖 · 第 6 组",
-    "caption": "《豆包羊跳一跳》团队领奖合影。"
+    "caption": "《豆包工作羊跳一跳》团队领奖合影。"
   },
   {
     "src": "live_award_3rd_g2.webp",
@@ -167,7 +167,7 @@ export const PHOTOS: PhotoItem[] = [
     "src": "demo_doubaoyang_jump.webp",
     "tag": "实机 Demo",
     "category": "Demo",
-    "title": "《豆包羊跳一跳》",
+    "title": "《豆包工作羊跳一跳》",
     "caption": "三车道羊主题无限跑酷小游戏。"
   },
   {
@@ -203,7 +203,7 @@ export const TIMELINE = [
     "short": "14:50",
     "tag": "核心圆桌",
     "title": "5 位蓝皮书联创，聊透「交付」",
-    "desc": "摸鱼小李、甲木、刘聪NLP、袋鼠帝、苍何同台，复盘 2026 年 158 款主流模型之后，人与 AI 如何真正一起工作。",
+    "desc": "摸鱼小李、甲木、刘聪NLP、袋鼠帝、苍何同台，复盘这一年之后，人与 AI 如何真正一起工作。",
     "photo": "live_roundtable_5.webp",
     "caption": "圆桌 5 位联创同框：从「能聊」聊到「交付」，从 Prompt 聊到上下文资产。"
   },
@@ -252,7 +252,7 @@ export const GUESTS = [
     "avatar": "avatar-moyu-xiaoli.webp",
     "headline": "飞书是线上公司，豆包工作是大总管",
     "quote": "飞书就像一家线上的公司，豆包工作相当于这家公司的大总管。",
-    "summary": "2026 全年发布 158 款主流 AI 模型（国外 76、国内 82），最大质变是「从能聊到交付」。企业提效卡在跨岗位上下文共通——把文档、日程和会议沉淀进飞书，豆包工作才能成为可持续升级的数字劳动力。"
+    "summary": "最大变化是 AI 从「能聊」走到「能交付」。企业提效卡在跨岗位上下文共通——把文档、日程和会议沉淀进飞书，豆包工作才能成为可持续升级的数字劳动力。"
   },
   {
     "name": "甲木",
@@ -398,11 +398,11 @@ export const PROJECTS: ProjectItem[] = [
     "votes": "12 票",
     "title": "《偷啃羊毛》（谐音无限 Token）",
     "members": "Ai学习的老章 · Allen（木马人） · 小雨 · 小雷雷雷雷子 等",
-    "description": "呼应活动名「无限偷啃」，100 分钟双线做出 Q 版麦当劳风 + 炫技风两款网页游戏与豆包短剧工作台，内置防假优惠真薅羊毛提示与豆包 Audio 音效。每人获安克录音豆。",
+    "description": "呼应活动名「无限偷啃」，100 分钟双线做出 Q 版麦当劳风 + 炫技风两款网页游戏与豆包工作短剧工作台，内置防假优惠真薅羊毛提示与豆包工作 Audio 音效。每人获安克录音豆。",
     "image": null,
     "demoUrl": null,
     "repoUrl": null,
-    "shortDesc": "呼应「无限偷啃」，双线做出两款网页游戏与豆包短剧工作台。"
+    "shortDesc": "呼应「无限偷啃」，双线做出两款网页游戏与豆包工作短剧工作台。"
   },
   {
     "id": "p4",
@@ -426,7 +426,7 @@ export const PROJECTS: ProjectItem[] = [
     "votes": "7 票",
     "title": "《咩有加班（Farewell 加班）》",
     "members": "水的离子积 · so 等",
-    "description": "Three.js + Rapier 3D 办公室整活游戏（含毕导 1 票，并列第 5 名）：化身六种羊创飞喊「再改最后一版」的领导，闯总经理室、财务室抢年终奖与年会厅掀桌；全音效由豆包 Seed Audio 1.5 生成。",
+    "description": "Three.js + Rapier 3D 办公室整活游戏（含毕导 1 票，并列第 5 名）：化身六种羊创飞喊「再改最后一版」的领导，闯总经理室、财务室抢年终奖与年会厅掀桌；全音效由豆包工作 Seed Audio 1.5 生成。",
     "image": "demo_mieyoujiaban.webp",
     "demoUrl": "https://www.kw-aigc.cn/projects/mie-you-jiaban/",
     "repoUrl": null,
@@ -438,7 +438,7 @@ export const PROJECTS: ProjectItem[] = [
     "tier": "third",
     "tierLabel": "薯你敢想奖",
     "votes": "7 票",
-    "title": "《豆包羊跳一跳》",
+    "title": "《豆包工作羊跳一跳》",
     "members": "Allen丁翔 · 李守一 Demon · Mia🌟 等",
     "description": "并列第 5 名：融入麦当劳薯条/可乐/鸡块的羊主题三车道无限跑酷小游戏，支持左右变道、上滑跳跃与集鸡块变身，进隧道弹幕刷屏，演示冲到 16,000+ 分。",
     "image": "demo_doubaoyang_jump.webp",

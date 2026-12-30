@@ -5794,3 +5794,178 @@ main { position: relative; z-index: 2; }
 @media (prefers-reduced-motion: reduce) {
   .yrm-pin.is-on::before { display: none; }
 }
+
+/* ===== Prologue brand logos ===== */
+.prologue-brand { display: flex; justify-content: center; margin-bottom: 18px; }
+.prologue-brand .joint-logo {
+  gap: 12px;
+  padding: 8px 16px 8px 12px;
+  border: 1px solid rgba(243, 197, 107, 0.24);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 235, 205, 0.09), rgba(255, 235, 205, 0.02));
+  box-shadow: 0 12px 30px rgba(8, 1, 3, 0.26), inset 0 1px 0 rgba(255, 246, 232, 0.07);
+}
+.prologue-brand .joint-icon { width: 42px; height: 42px; filter: drop-shadow(0 0 12px rgba(243, 197, 107, 0.16)); }
+.prologue-brand .joint-name { font-size: 20px; color: #fff2dd; }
+.prologue-brand .joint-sep { height: 24px; opacity: 0.32; }
+.prologue-brand .joint-badge { height: 40px; }
+@media (max-width: 760px) {
+  .prologue-brand { margin-bottom: 14px; }
+  .prologue-brand .joint-logo { gap: 8px; padding: 6px 12px 6px 8px; }
+  .prologue-brand .joint-icon { width: 34px; height: 34px; }
+  .prologue-brand .joint-name { font-size: 16px; }
+  .prologue-brand .joint-badge { height: 32px; }
+  .prologue-brand .joint-sep { height: 20px; }
+}
+
+/* ===== Year route: local zoom & 4 stats ===== */
+.yrm-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.yrm-stat { flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px 8px 10px; }
+.yrm-stat strong { font-size: 52px; }
+.yrm-stat strong em { font-size: 26px; }
+.yrm-stat > span { font-size: 13px; letter-spacing: 0.06em; }
+.yrm-stat small { font-size: 11px; line-height: 1.4; color: rgba(255, 246, 232, 0.56); letter-spacing: 0.04em; }
+.yrm-map { aspect-ratio: 600 / 300; }
+.yrm-route { vector-effect: non-scaling-stroke; stroke-width: 3.8; }
+.yrm-pin-tag { font-size: 12px; padding: 5px 8px; }
+.yrm-pin-tag b { font-size: 11.5px; }
+.yrm-pin-go { margin-left: 3px; font-style: normal; font-size: 10px; color: rgba(255, 226, 170, 0.75); }
+.yrm-pin.is-on .yrm-pin-go { color: var(--gold-light); }
+.yrm-map-hint {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid rgba(243, 197, 107, 0.32);
+  border-radius: 999px;
+  background: rgba(28, 7, 11, 0.72);
+  box-shadow: 0 6px 18px rgba(8, 1, 3, 0.24), 0 0 18px rgba(243, 197, 107, 0.08);
+  color: rgba(255, 226, 170, 0.9);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  animation: yrmHintPulse 2.8s ease-in-out infinite;
+}
+.yrm-map-hint i { font-style: normal; font-size: 12px; color: var(--gold-light); }
+@keyframes yrmHintPulse {
+  0%, 100% { border-color: rgba(243, 197, 107, 0.28); box-shadow: 0 6px 18px rgba(8, 1, 3, 0.24), 0 0 18px rgba(243, 197, 107, 0.06); }
+  50% { border-color: rgba(255, 226, 170, 0.62); box-shadow: 0 6px 18px rgba(8, 1, 3, 0.24), 0 0 26px rgba(243, 197, 107, 0.22); }
+}
+@media (max-width: 960px) {
+  .yrm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .yrm-map { aspect-ratio: 600 / 300; }
+}
+@media (max-width: 760px) {
+  .yrm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yrm-stat { padding: 10px 4px 9px; }
+  .yrm-stat strong { font-size: 36px; }
+  .yrm-stat small { font-size: 10px; }
+  .yrm-pin-tag { font-size: 9px; padding: 4px 6px; }
+  .yrm-pin-tag b { font-size: 9px; padding-left: 4px; }
+  .yrm-pin-go { font-size: 8px; }
+  .yrm-map-hint { right: 10px; bottom: 8px; padding: 4px 7px; font-size: 8px; gap: 3px; }
+  .yrm-map-hint i { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yrm-map-hint { animation: none; }
+}
+
+/* ===== Talk section: AI judgments ===== */
+.talk-cognition {
+  position: relative;
+  margin: 0 0 16px;
+  padding: 18px 20px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 197, 107, 0.28);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(243, 197, 107, 0.12), transparent 44%),
+    linear-gradient(145deg, rgba(255, 235, 205, 0.07), rgba(255, 235, 205, 0.015));
+  box-shadow: 0 20px 48px rgba(8, 1, 3, 0.22), inset 0 1px 0 rgba(255, 246, 232, 0.06);
+}
+.talk-cognition-burst { right: 9%; top: 2%; opacity: 0.8; }
+.talk-cognition-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-bottom: 13px;
+}
+.talk-cognition-kicker { font-size: 11px; letter-spacing: 0.08em; color: var(--gold-light); }
+.talk-cognition-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff2dd;
+}
+.talk-cognition-title span { font-size: 16px; font-weight: 500; color: rgba(255, 246, 232, 0.78); }
+.talk-cognition-title b { font-weight: 600; }
+.talk-cognition-title b.is-em { color: var(--gold-light); }
+.talk-cognition-title i { font-style: normal; color: rgba(255, 226, 170, 0.72); }
+.talk-cognition-head p { margin: 0 0 0 auto; font-size: 13px; color: rgba(255, 246, 232, 0.74); }
+.talk-cognition-head p b { margin: 0 2px; font-family: inherit; font-size: 17px; color: var(--gold-light); }
+.talk-judgments { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.talk-judgment {
+  position: relative;
+  padding: 13px 13px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 197, 107, 0.17);
+  border-radius: 14px;
+  background: linear-gradient(150deg, rgba(255, 235, 205, 0.055), rgba(255, 235, 205, 0.012));
+  transition: transform 0.3s var(--ease), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.talk-judgment:hover {
+  transform: translateY(-4px);
+  border-color: rgba(243, 197, 107, 0.55);
+  background: linear-gradient(150deg, rgba(243, 197, 107, 0.13), rgba(243, 197, 107, 0.03));
+  box-shadow: 0 16px 32px rgba(8, 1, 3, 0.26), 0 0 22px rgba(243, 197, 107, 0.08);
+}
+.talk-judgment-mark { position: absolute; right: 7px; top: 1px; font-size: 30px; line-height: 1; color: rgba(243, 197, 107, 0.16); }
+.talk-judgment-key {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--gold-light);
+  text-shadow: 0 0 16px rgba(243, 197, 107, 0.22);
+}
+.talk-judgment.is-red .talk-judgment-key { color: #ffb7a0; text-shadow: 0 0 16px rgba(255, 150, 120, 0.2); }
+.talk-judgment blockquote { margin: 0 0 9px; font-size: 13px; line-height: 1.7; color: rgba(255, 246, 232, 0.88); }
+.talk-judgment cite { display: block; font-style: normal; font-size: 12px; line-height: 1.4; color: rgba(255, 226, 170, 0.74); }
+@media (max-width: 960px) {
+  .talk-judgments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .talk-cognition-head p { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  .talk-cognition { padding: 15px 13px 14px; border-radius: 16px; }
+  .talk-cognition-title { font-size: 20px; gap: 5px; }
+  .talk-cognition-title span { font-size: 14px; }
+  .talk-cognition-head p { width: 100%; font-size: 12px; }
+  .talk-judgments { grid-template-columns: 1fr; }
+  .talk-judgment { padding: 12px 12px 11px; }
+  .talk-judgment-key { font-size: 14.5px; }
+  .talk-judgment blockquote { font-size: 12.5px; }
+  .talk-judgment cite { font-size: 11.5px; }
+}
+
+.yrm-pin:hover .yrm-pin-tag,
+.yrm-pin:focus-visible .yrm-pin-tag {
+  border-color: rgba(255, 226, 170, 0.8);
+  background: rgba(45, 11, 17, 0.96);
+  color: #fff7e8;
+  box-shadow: 0 0 22px rgba(243, 197, 107, 0.32), 0 6px 18px rgba(8, 1, 3, 0.3);
+}
+.yrm-pin:hover .yrm-pin-go,
+.yrm-pin:focus-visible .yrm-pin-go { color: #fff2d2; }

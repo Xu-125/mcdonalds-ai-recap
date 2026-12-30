@@ -6,7 +6,7 @@ const VOTES = [
   { rank: '02', title: '《偷啃羊毛》', team: '第 05 组', votes: 12 },
   { rank: '04', title: '《谁是卧底·找羊版》', team: '第 08 组', votes: 9 },
   { rank: '05', title: '《咩有加班》', team: '第 02 组', votes: 7 },
-  { rank: '05', title: '《豆包羊跳一跳》', team: '第 06 组', votes: 7 },
+  { rank: '05', title: '《豆包工作羊跳一跳》', team: '第 06 组', votes: 7 },
 ];
 
 const MAX_VOTES = 14;
