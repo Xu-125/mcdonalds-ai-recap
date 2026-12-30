@@ -6,24 +6,28 @@ const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
 const JUDGMENTS = [
   {
     key: '从「对话」到「养 AI」',
+    viz: 'evolve',
     quote: '把每次交互沉淀为 Skill、习惯和长期上下文——AI 的动词，正从「对话」变成「养」。',
     by: '刘聪NLP · 圆桌',
     tone: 'gold',
   },
   {
     key: '8/10 vs 100/100',
+    viz: 'ratio',
     quote: '个人看 8/10 的惊喜率，企业看 100/100 的稳定性；100 次里，不能漏掉那 1 次。',
     by: '甲木 · 圆桌',
     tone: 'red',
   },
   {
     key: '向悬崖狂奔',
+    viz: 'cliff',
     quote: '无效流程被 AI 提效，不是进步，是向悬崖狂奔；先改流程，再让 AI 接手。',
     by: '泛函 · 开放麦',
     tone: 'gold',
   },
   {
     key: 'AI 匹配，人类见面',
+    viz: 'meet',
     quote: 'AI 在 24 小时里完成数千人匹配、话题卡与调度，唯独把「面对面交朋友」留给人类。',
     by: '詹子扬 · Table for Six',
     tone: 'red',
@@ -116,7 +120,41 @@ export default function TalksVisual() {
                 style={{ '--d': `${i * 90}ms` } as CSSProperties}
               >
                 <span className="talk-judgment-mark pixel" aria-hidden="true">“</span>
-                <h4 className="talk-judgment-key pixel">{j.key}</h4>
+                <div className="talk-judgment-head">
+                  <h4 className="talk-judgment-key pixel">{j.key}</h4>
+                  <span className="talk-judgment-viz" aria-hidden="true">
+                    {j.viz === 'evolve' && (
+                      <span className="tj-viz tj-viz--evolve">
+                        <span className="tj-chip">对话</span>
+                        <i>→</i>
+                        <span className="tj-stack"><i>Skill</i><i>习惯</i><i>上下文</i></span>
+                      </span>
+                    )}
+                    {j.viz === 'ratio' && (
+                      <span className="tj-viz tj-viz--ratio">
+                        <span className="tj-ring" style={{ '--p': '80%' } as CSSProperties}><b>8/10</b><em>个人</em></span>
+                        <span className="tj-ring is-full" style={{ '--p': '100%' } as CSSProperties}><b>100/100</b><em>企业</em></span>
+                      </span>
+                    )}
+                    {j.viz === 'cliff' && (
+                      <span className="tj-viz tj-viz--cliff">
+                        <svg viewBox="0 0 132 36">
+                          <path d="M4 7 H34 V14 H60 V20 H86 V29 H124" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                          <circle cx="4" cy="7" r="2.4" fill="currentColor" />
+                          <path d="M116 23 L128 30 L116 32" fill="none" stroke="#ff9f8a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        <span>先改流程</span>
+                      </span>
+                    )}
+                    {j.viz === 'meet' && (
+                      <span className="tj-viz tj-viz--meet">
+                        <span className="tj-net">{Array.from({ length: 9 }, (_, k) => <i key={k} />)}</span>
+                        <i>→</i>
+                        <span className="tj-faces"><i /><i /></span>
+                      </span>
+                    )}
+                  </span>
+                </div>
                 <blockquote>{j.quote}</blockquote>
                 <cite>{j.by}</cite>
               </article>
