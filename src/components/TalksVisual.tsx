@@ -1,0 +1,135 @@
+import type { CSSProperties } from 'react';
+import CountUp from './CountUp';
+import PixelBurst from './PixelBurst';
+
+const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
+
+const ROUND_QUOTES = [
+  {
+    tag: '大总管',
+    quote: '飞书就像一家线上的公司，豆包工作相当于这家公司的大总管。',
+    by: '摸鱼小李',
+  },
+  {
+    tag: '数据资产',
+    quote: '飞书加豆包工作，归到一个词就是 AI 时代的数据资产沉淀。',
+    by: '甲木',
+  },
+  {
+    tag: '承接上下文',
+    quote: '让 AI 更好工作的第一步，永远是承接上下文。',
+    by: '袋鼠帝',
+  },
+];
+
+const OPEN_MICS = [
+  {
+    no: '01',
+    photo: 'live_openmic_t46.webp',
+    title: '有时好的 AI 产品，不必让人知道它是 AI',
+    speaker: '詹子扬 · Table for Six',
+    big: '10 万+',
+    unit: '月活',
+    small: '2 个非技术人 · 1 周做出初版',
+  },
+  {
+    no: '02',
+    photo: 'live_openmic_fanhan.webp',
+    title: '如何毫不费力地追上 AI 的发展',
+    speaker: '泛函 · AI 猎头',
+    big: '90%',
+    unit: '招聘自动化',
+    small: '日回 300–500 条私信',
+  },
+  {
+    no: '03',
+    photo: 'live_openmic_esther.webp',
+    title: 'AI 如何让我们成为理想中的大人',
+    speaker: 'Esther不二 & 蔡不菜',
+    big: '3万→10万',
+    unit: '小红书粉丝',
+    small: '两个前同事裸辞做内容',
+  },
+  {
+    no: '04',
+    photo: 'live_openmic_laohu.webp',
+    title: '最会用 AI 的普通人',
+    speaker: '胡宏基（老胡）',
+    big: '57 件',
+    unit: '反诈 AIGC 作品',
+    small: '69 元入坑 · 带 100+ 学生',
+  },
+];
+
+export default function TalksVisual() {
+  return (
+    <section className="talks-visual" id="talks">
+      <div className="container">
+        <div className="story-head reveal">
+          <p className="chapter-eyebrow pixel">04 / 14:50 圆桌 · 15:30 开放麦</p>
+          <h2 className="simple-title pixel">他们到底在聊什么</h2>
+        </div>
+
+        <div className="talk-numbers reveal">
+          <PixelBurst className="talk-numbers-burst" count={18} />
+          <div className="talk-model-count">
+            <CountUp value={158} className="talk-big-num" />
+            <span className="talk-big-label">款主流模型</span>
+            <em>一年评测完</em>
+          </div>
+          <div className="talk-model-split">
+            <span><b><CountUp value={76} /></b> 国外</span>
+            <i aria-hidden="true" />
+            <span><b><CountUp value={82} /></b> 国内</span>
+          </div>
+          <div className="talk-shift">
+            <span>AI 正在从</span>
+            <b>「能聊」</b>
+            <span className="talk-arrow" aria-hidden="true">→</span>
+            <b className="talk-shift-em">「能交付」</b>
+          </div>
+        </div>
+
+        <div className="talk-quote-row">
+          {ROUND_QUOTES.map((q, i) => (
+            <figure className="talk-quote-card reveal" key={q.by} style={{ '--d': `${i * 90}ms` } as CSSProperties}>
+              <span className="talk-quote-mark" aria-hidden="true">“</span>
+              <span className="talk-quote-tag pixel">{q.tag}</span>
+              <blockquote>{q.quote}</blockquote>
+              <figcaption>{q.by} · 圆桌</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div className="openmic-head reveal">
+          <span className="pixel">15:30 · 鸡腿麦克风</span>
+          <h3>4 场开放麦，4 个真故事</h3>
+        </div>
+
+        <div className="openmic-visual-grid">
+          {OPEN_MICS.map((m, i) => (
+            <article className="openmic-visual reveal" key={m.no} style={{ '--d': `${i * 80}ms` } as CSSProperties}>
+              <img src={media(m.photo)} alt={m.title} />
+              <div className="openmic-visual-shade" aria-hidden="true" />
+              <span className="openmic-visual-no pixel">{m.no}</span>
+              <div className="openmic-visual-copy">
+                <h4>{m.title}</h4>
+                <div className="openmic-visual-metric">
+                  <strong className="pixel">{m.big}</strong>
+                  <span>{m.unit}</span>
+                </div>
+                <p>{m.small}</p>
+                <cite>{m.speaker}</cite>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="talks-scene-note reveal">
+          <span className="talks-scene-tag pixel">现场小插曲</span>
+          <p>分享超时、台下走神，主持人抽了一轮 <em>麦克风</em>，把大家叫回座位；老胡一开口，场子又热了。</p>
+        </div>
+      </div>
+    </section>
+  );
+}
