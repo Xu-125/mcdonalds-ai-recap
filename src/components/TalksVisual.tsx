@@ -81,6 +81,10 @@ export default function TalksVisual() {
             <span><b><CountUp value={76} /></b> 国外</span>
             <i aria-hidden="true" />
             <span><b><CountUp value={82} /></b> 国内</span>
+            <div className="talk-model-bar" aria-hidden="true">
+              <span style={{ width: '48%' }} />
+              <span style={{ width: '52%' }} />
+            </div>
           </div>
           <div className="talk-shift">
             <span>AI 正在从</span>
@@ -125,9 +129,15 @@ export default function TalksVisual() {
           ))}
         </div>
 
+        <figure className="talks-hilite reveal">
+          <img src={media('live_openmic_laohu.webp')} alt="" />
+          <blockquote>“遇事不懂问豆包，满屏洋文找豆包，撞见术语弹报错——<em>干脆直接甩豆包！</em>”</blockquote>
+          <figcaption>胡宏基（老胡）· 鸡腿麦克风</figcaption>
+        </figure>
+
         <div className="talks-scene-note reveal">
           <span className="talks-scene-tag pixel">现场小插曲</span>
-          <p>分享超时、台下走神，主持人抽了一轮 <em>麦克风</em>，把大家叫回座位；老胡一开口，场子又热了。</p>
+          <p>分享超时、台下走神；<em>老胡</em>一开口，全场又热了起来。</p>
         </div>
       </div>
     </section>

@@ -14,6 +14,8 @@ import AwardCarousel from './components/AwardCarousel';
 import CountUp from './components/CountUp';
 import PixelBurst from './components/PixelBurst';
 import TalksVisual from './components/TalksVisual';
+import PixelChickenGrid from './components/PixelChickenGrid';
+import VoteChart from './components/VoteChart';
 import './App.css';
 
 const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
@@ -343,13 +345,13 @@ export function App() {
                   </div>
                 </article>
               </div>
-              <div className="ag-side">
-                <p className="ag-line reveal">晚上 7:40，合影拍完，<em>群里的消息还没停。</em></p>
-                <div className="ag-chicken reveal">
-                  <span className="ag-chicken-emoji" aria-hidden="true">🍗</span>
-                  <div className="ag-chicken-num"><CountUp value={100} /><span>个鸡腿</span></div>
-                  <p>现场抽奖 · 给忙了一整年的人</p>
+              <p className="ag-line reveal">晚上 7:40，合影拍完，<em>群里的消息还没停。</em></p>
+              <div className="ag-chicken reveal">
+                <div className="ag-chicken-head">
+                  <div className="ag-chicken-num"><CountUp value={500} /><span>个鸡腿</span></div>
+                  <p>500 个像素鸡腿 · 给忙了一整年的人</p>
                 </div>
+                <PixelChickenGrid />
               </div>
             </div>
           </div>
@@ -364,8 +366,8 @@ export function App() {
             <div className="day-highlights">
               <div className="day-hi reveal">
                 <span className="day-hi-num pixel">13:00</span>
-                <strong>塔罗牌签到</strong>
-                <span>同数字不同花色，一桌找队友</span>
+                <strong>入场</strong>
+                <span>带着电脑，陆续坐满二楼</span>
               </div>
               <div className="day-hi reveal">
                 <span className="day-hi-num pixel"><CountUp value={40} />+</span>
@@ -457,6 +459,7 @@ export function App() {
                 <p>3D 羊毛毡店 · 半小时出首版 · 毕导也投了 <strong>1 票</strong></p>
               </div>
             </div>
+            <VoteChart />
             <AwardCarousel projects={WORK_PROJECTS} onOpenImage={openSingle} />
 
             <div className="award-moments" aria-labelledby="award-moments-title">
@@ -520,6 +523,21 @@ export function App() {
               <p>辛苦一年，给自己加个鸡腿。希望这一年，你收获了自己的新绝活，也认识了更多能一起接着造的朋友。</p>
               <p className="finale-2027 pixel">2027，AI 绝活大会继续陪伴。</p>
             </div>
+            <button
+              type="button"
+              className={`bgm-player bgm-player--finale ${bgmPlaying ? 'is-playing' : ''}`}
+              onClick={toggleBgm}
+              aria-label={bgmPlaying ? '暂停 AI 绝活大会 BGM' : '点击播放 AI 绝活大会 BGM'}
+              aria-pressed={bgmPlaying}
+            >
+              <span className="bgm-disc" aria-hidden="true" />
+              <span className="bgm-copy">
+                <span className="bgm-kicker pixel">{bgmPlaying ? '正在播放 · 点击暂停' : 'AI 绝活大会 · 专属 BGM'}</span>
+                <span className="bgm-title">{bgmPlaying ? '正在播放《这年绝活同行》' : '点击播放 AI 绝活大会 BGM'}</span>
+                <span className="bgm-sub">《这年绝活同行》· 我们为这次大会专门写的一首歌</span>
+              </span>
+              <span className="bgm-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+            </button>
             <p className="finale-credit pixel">全程由豆包工作提供创作支持</p>
             <div className="finale-links">
               <a href={LINKS.album} target="_blank" rel="noreferrer">现场相册 <ArrowUpRight size={15} /></a>
