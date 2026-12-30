@@ -17,7 +17,7 @@ import TalksVisual from './components/TalksVisual';
 import FloatingDrumsticks from './components/FloatingDrumsticks';
 import VoteChart from './components/VoteChart';
 import StatsBoard from './components/StatsBoard';
-import FinaleFireworks from './components/FinaleFireworks';
+import FinaleCredits from './components/FinaleCredits';
 import './App.css';
 
 const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
@@ -512,51 +512,27 @@ export function App() {
 
       </main>
 
-      <footer className="finale">
-        <PixelSky />
-        <FinaleFireworks />
-        <div className="container finale-inner">
-          <div className="finale-content">
-            <p className="finale-date pixel">2026 → 2027</p>
-            <h2 className="pixel">辛苦一年，<br />给自己加个鸡腿。</h2>
-            <div className="finale-copy">
-              <p>这一年，我们见过 628 个人带着电脑坐满会场，也见过 297 个人在台风天赶来；在上海，50 个人关起门聊了 5 个小时。到了年末，又有 40 多位朋友聚到一起，聊得投入，也做出了新的东西。</p>
-              <p>辛苦一年，给自己加个鸡腿。希望这一年，你收获了自己的新绝活，也认识了更多能一起接着造的朋友。</p>
-              <p className="finale-2027 pixel">2027，AI 绝活大会继续陪伴。</p>
-            </div>
-            <button
-              type="button"
-              className={`bgm-player bgm-player--finale ${bgmPlaying ? 'is-playing' : ''}`}
-              onClick={toggleBgm}
-              aria-label={bgmPlaying ? '暂停 AI 绝活大会 BGM' : '点击播放 AI 绝活大会 BGM'}
-              aria-pressed={bgmPlaying}
-            >
-              <span className="bgm-disc" aria-hidden="true" />
-              <span className="bgm-copy">
-                <span className="bgm-kicker pixel">{bgmPlaying ? '正在播放 · 点击暂停' : 'AI 绝活大会 · 专属 BGM'}</span>
-                <span className="bgm-title">{bgmPlaying ? '正在播放《这年绝活同行》' : '点击播放 AI 绝活大会 BGM'}</span>
-                <span className="bgm-sub">《这年绝活同行》· 我们为这次大会专门写的一首歌</span>
-              </span>
-              <span className="bgm-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-            </button>
-            <p className="finale-credit pixel">全程由豆包工作提供创作支持</p>
-            <div className="finale-links">
-              <a href={LINKS.album} target="_blank" rel="noreferrer">现场相册 <ArrowUpRight size={15} /></a>
-              <a href="#top">回到顶部 ↑</a>
-            </div>
-          </div>
-          <div className="finale-mascot">
-            <video
-              ref={finaleVideoRef}
-              src={media('doubao-mascot.mp4')}
-              poster={media('mascot-poster.webp')}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-label="豆包工作手持鸡腿的动态形象，身后烟花绽放"
-            />
+      <footer className="finale finale--cinema">
+        <FinaleCredits />
+        <div className="finale-dock">
+          <button
+            type="button"
+            className={`bgm-player bgm-player--finale ${bgmPlaying ? 'is-playing' : ''}`}
+            onClick={toggleBgm}
+            aria-label={bgmPlaying ? '暂停 AI 绝活大会 BGM' : '点击播放 AI 绝活大会 BGM'}
+            aria-pressed={bgmPlaying}
+          >
+            <span className="bgm-disc" aria-hidden="true" />
+            <span className="bgm-copy">
+              <span className="bgm-kicker pixel">{bgmPlaying ? '正在播放 · 点击暂停' : 'AI 绝活大会 · 专属 BGM'}</span>
+              <span className="bgm-title">{bgmPlaying ? '正在播放《这年绝活同行》' : '点击播放 AI 绝活大会 BGM'}</span>
+              <span className="bgm-sub">《这年绝活同行》· 我们为这次大会专门写的一首歌</span>
+            </span>
+            <span className="bgm-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+          </button>
+          <div className="finale-links">
+            <a href={LINKS.album} target="_blank" rel="noreferrer">现场相册 <ArrowUpRight size={15} /></a>
+            <a href="#top">回到顶部 ↑</a>
           </div>
         </div>
       </footer>
