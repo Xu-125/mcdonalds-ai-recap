@@ -9,6 +9,7 @@ type Stop = {
   city: string;
   date: string;
   count: string;
+  num: number;
   unit: string;
   tagCount: string;
   note: string;
@@ -24,7 +25,7 @@ const SH = MAP_CITIES.shanghai;
 const STOPS: Stop[] = [
   {
     id: 'hz', no: '01', city: '杭州', date: '07.12',
-    count: '297', unit: '人', tagCount: '297 人',
+    count: '297', num: 297, unit: '人', tagCount: '297 人',
     note: '首届 · 台风天赶来',
     chips: ['60 人现场加入', '24 组共创', '184 条群内拉票'],
     x: MAP_CITIES.hangzhou[0], y: MAP_CITIES.hangzhou[1], labelPos: 'left',
@@ -32,7 +33,7 @@ const STOPS: Stop[] = [
   },
   {
     id: 'bj', no: '02', city: '北京', date: '07.25',
-    count: '628', unit: '人', tagCount: '628 人',
+    count: '628', num: 628, unit: '人', tagCount: '628 人',
     note: '1095 人报名，挤满会场',
     chips: ['52 张桌', '90 分钟 44 件作品', '106 篇散场笔记'],
     x: MAP_CITIES.beijing[0], y: MAP_CITIES.beijing[1], labelPos: 'top',
@@ -40,7 +41,7 @@ const STOPS: Stop[] = [
   },
   {
     id: 'sh1', no: '03', city: '上海', date: '08.01',
-    count: '50', unit: '人', tagCount: '50 人',
+    count: '50', num: 50, unit: '人', tagCount: '50 人',
     note: '闭门场 · 关起门聊了一下午',
     chips: ['4 个主题', '5 小时', '500+ 张照片'],
     x: SH[0] - 3, y: SH[1] - 9, labelPos: 'rightTop',
@@ -48,7 +49,7 @@ const STOPS: Stop[] = [
   },
   {
     id: 'sh2', no: '04', city: '上海', date: '12.28',
-    count: '40+', unit: '位 Builder', tagCount: '40+ 位',
+    count: '40+', num: 40, unit: '位 Builder', tagCount: '40+ 位',
     note: '回到麦当劳 · 又坐到一起',
     chips: ['11 组作品', '100 分钟开造', '500 个鸡腿'],
     x: SH[0] + 8, y: SH[1] + 6, labelPos: 'rightBottom',
@@ -58,7 +59,7 @@ const STOPS: Stop[] = [
 
 const ROUTE = `M ${STOPS[0].x} ${STOPS[0].y} L ${STOPS[1].x} ${STOPS[1].y} L ${STOPS[2].x} ${STOPS[2].y}`;
 const RETURN_ROUTE = `M ${STOPS[2].x} ${STOPS[2].y} C ${STOPS[2].x + 14} ${STOPS[2].y - 12}, ${STOPS[3].x + 8} ${STOPS[3].y - 8}, ${STOPS[3].x} ${STOPS[3].y}`;
-const MAP_VIEW = { x: 280, y: 140, w: 600, h: 300 };
+const MAP_VIEW = { x: 340, y: 165, w: 460, h: 270 };
 const LOCAL_DOTS = CHINA_DOTS.filter(([x, y]) => x >= MAP_VIEW.x - 24 && x <= MAP_VIEW.x + MAP_VIEW.w + 24 && y >= MAP_VIEW.y - 24 && y <= MAP_VIEW.y + MAP_VIEW.h + 24);
 const pos = (x: number, y: number) => ({
   left: `${((x - MAP_VIEW.x) / MAP_VIEW.w) * 100}%`,
@@ -129,21 +130,29 @@ export default function YearRouteMap() {
           <strong className="pixel"><CountUp value={1000} /><em>+</em></strong>
           <span>人次参与</span>
           <small>四场合计</small>
+          <span className="yrm-viz yrm-viz--bars" aria-hidden="true">
+            <i style={{ height: '46%' }} /><i style={{ height: '100%' }} /><i style={{ height: '15%' }} /><i style={{ height: '13%' }} />
+          </span>
         </div>
         <div className="yrm-stat">
           <strong className="pixel"><CountUp value={3} /></strong>
           <span>座城市</span>
           <small>杭州 · 北京 · 上海</small>
+          <span className="yrm-viz yrm-viz--cities" aria-hidden="true"><i /><i /><i /></span>
         </div>
         <div className="yrm-stat">
           <strong className="pixel"><CountUp value={4} /></strong>
           <span>场活动</span>
           <small>从台风天到年末</small>
+          <span className="yrm-viz yrm-viz--events" aria-hidden="true"><i /><i /><i /><i /></span>
         </div>
         <div className="yrm-stat">
           <strong className="pixel"><CountUp value={106} /></strong>
           <span>篇散场帖子</span>
           <small>北京场笔记</small>
+          <span className="yrm-viz yrm-viz--posts" aria-hidden="true">
+            {Array.from({ length: 12 }, (_, i) => <i key={i} className={i % 4 === 1 ? 'is-lit' : ''} />)}
+          </span>
         </div>
       </div>
 
@@ -167,6 +176,22 @@ export default function YearRouteMap() {
               <mpath href="#yrm-route-path" />
             </animateMotion>
           </circle>
+          <g className="yrm-plane" aria-hidden="true">
+            <g transform="scale(0.42)">
+              <path d="M 18 0 L 2 -3 L -2 -12 L -6 -12 L -4 -2 L -14 -2 L -17 -7 L -20 -7 L -18 0 L -20 7 L -17 7 L -14 2 L -4 2 L -6 12 L -2 12 L 2 3 Z" />
+            </g>
+            <animateMotion dur="8s" begin="-1.8s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#yrm-route-path" />
+            </animateMotion>
+          </g>
+          <g className="yrm-plane yrm-plane--late" aria-hidden="true">
+            <g transform="scale(0.34)">
+              <path d="M 18 0 L 2 -3 L -2 -12 L -6 -12 L -4 -2 L -14 -2 L -17 -7 L -20 -7 L -18 0 L -20 7 L -17 7 L -14 2 L -4 2 L -6 12 L -2 12 L 2 3 Z" />
+            </g>
+            <animateMotion dur="9.5s" begin="-5.4s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#yrm-route-path" />
+            </animateMotion>
+          </g>
         </svg>
         {STOPS.map((s, i) => (
           <a
@@ -217,8 +242,11 @@ export default function YearRouteMap() {
                     <em className="pixel">{s.date}</em>
                   </span>
                   <span className="yrm-stop-big">
-                    <b className="pixel">{s.count}</b>
+                    <b className="pixel"><CountUp value={s.num} />{s.id === 'sh2' ? '+' : ''}</b>
                     <span>{s.unit}</span>
+                  </span>
+                  <span className="yrm-stop-meter" aria-hidden="true">
+                    <i style={{ width: `${Math.max(5, Math.min(100, (s.num / 628) * 100))}%` }} />
                   </span>
                   <span className="yrm-stop-note">{s.note}</span>
                   <span className="yrm-stop-chips">
