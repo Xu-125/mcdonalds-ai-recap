@@ -121,7 +121,11 @@ export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightbox, setLightbox] = useState<{ items: PhotoItem[]; index: number } | null>(null);
   const [bgmPlaying, setBgmPlaying] = useState(false);
+  const [bgmState, setBgmState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  const [bgmSrc, setBgmSrc] = useState('juehuo-bgm-v2.m4a');
   const bgmRef = useRef<HTMLAudioElement>(null);
+  const bgmWantedRef = useRef(false);
+  const bgmFallbackRef = useRef(false);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const finaleVideoRef = useRef<HTMLVideoElement>(null);
   const filmVideoRef = useRef<HTMLVideoElement>(null);
@@ -129,15 +133,59 @@ export function App() {
   const closeLightbox = useCallback(() => setLightbox(null), []);
   const changeLightbox = useCallback((i: number) => setLightbox((prev) => (prev ? { ...prev, index: i } : null)), []);
 
+  const switchBgmFallback = () => {
+    if (bgmFallbackRef.current) return false;
+    bgmFallbackRef.current = true;
+    setBgmSrc('juehuo-bgm-v2.mp3');
+    setBgmState('loading');
+    return true;
+  };
+
   const toggleBgm = () => {
     const audio = bgmRef.current;
     if (!audio) return;
     if (audio.paused) {
-      audio.play().catch(() => setBgmPlaying(false));
+      bgmWantedRef.current = true;
+      setBgmState('loading');
+      audio.play()
+        .then(() => setBgmState('ready'))
+        .catch((err: DOMException | Error) => {
+          if (err.name === 'NotAllowedError') {
+            bgmWantedRef.current = false;
+            setBgmState('idle');
+            return;
+          }
+          if (switchBgmFallback()) return;
+          setBgmState('error');
+        });
     } else {
+      bgmWantedRef.current = false;
       audio.pause();
+      setBgmState('ready');
     }
   };
+
+  const onBgmError = () => {
+    if (switchBgmFallback()) return;
+    setBgmState('error');
+  };
+
+  useEffect(() => {
+    const audio = bgmRef.current;
+    if (!audio || !bgmFallbackRef.current) return;
+    audio.load();
+    if (bgmWantedRef.current) {
+      audio.play()
+        .then(() => setBgmState('ready'))
+        .catch(() => setBgmState('error'));
+    }
+  }, [bgmSrc]);
+
+  const bgmLoading = bgmState === 'loading' && !bgmPlaying;
+  const bgmError = bgmState === 'error';
+  const bgmKicker = bgmPlaying ? '正在播放 · 点击暂停' : bgmLoading ? '正在加载音乐…' : bgmError ? '音乐加载遇到问题' : 'AI 绝活大会 · 专属 BGM';
+  const bgmTitle = bgmPlaying ? '正在播放《这年绝活同行》' : bgmLoading ? '正在缓冲，马上就好…' : bgmError ? '点击重试播放 BGM' : '点击播放 AI 绝活大会 BGM';
+  const bgmAria = bgmPlaying ? '暂停 AI 绝活大会 BGM' : bgmLoading ? '正在加载 AI 绝活大会 BGM' : bgmError ? '重试播放 AI 绝活大会 BGM' : '点击播放 AI 绝活大会 BGM';
 
   const openSingle = useCallback((src: string) => {
     const item: PhotoItem = { src, title: '作品画面', tag: '', category: 'Demo', caption: '' };
@@ -277,27 +325,31 @@ export function App() {
               </h1>
               <button
                 type="button"
-                className={`bgm-player ${bgmPlaying ? 'is-playing' : ''}`}
+                className={`bgm-player ${bgmPlaying ? 'is-playing' : ''} ${bgmLoading ? 'is-loading' : ''} ${bgmError ? 'is-error' : ''}`}
                 onClick={toggleBgm}
-                aria-label={bgmPlaying ? '暂停 AI 绝活大会 BGM' : '点击播放 AI 绝活大会 BGM'}
+                aria-label={bgmAria}
                 aria-pressed={bgmPlaying}
               >
                 <span className="bgm-disc" aria-hidden="true" />
                 <span className="bgm-copy">
-                  <span className="bgm-kicker pixel">{bgmPlaying ? '正在播放 · 点击暂停' : 'AI 绝活大会 · 专属 BGM'}</span>
-                  <span className="bgm-title">{bgmPlaying ? '正在播放《这年绝活同行》' : '点击播放 AI 绝活大会 BGM'}</span>
+                  <span className="bgm-kicker pixel">{bgmKicker}</span>
+                  <span className="bgm-title">{bgmTitle}</span>
                   <span className="bgm-sub">《这年绝活同行》· 我们为这次大会专门写的一首歌</span>
                 </span>
                 <span className="bgm-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>
               </button>
               <audio
                 ref={bgmRef}
-                src={media('juehuo-bgm.m4a')}
+                src={media(bgmSrc)}
                 loop
-                preload="metadata"
-                onPlay={() => setBgmPlaying(true)}
+                preload="auto"
+                onPlay={() => { setBgmPlaying(true); setBgmState('ready'); }}
+                onPlaying={() => setBgmState('ready')}
+                onWaiting={() => { if (bgmWantedRef.current) setBgmState('loading'); }}
+                onStalled={() => { if (bgmWantedRef.current) setBgmState('loading'); }}
                 onPause={() => setBgmPlaying(false)}
                 onEnded={() => setBgmPlaying(false)}
+                onError={onBgmError}
               />
               <a className="quiet-down pixel" href="#prologue"><span>活动回顾</span><i aria-hidden="true" /></a>
             </div>
@@ -537,15 +589,15 @@ export function App() {
         <div className="finale-dock">
           <button
             type="button"
-            className={`bgm-player bgm-player--finale ${bgmPlaying ? 'is-playing' : ''}`}
+            className={`bgm-player bgm-player--finale ${bgmPlaying ? 'is-playing' : ''} ${bgmLoading ? 'is-loading' : ''} ${bgmError ? 'is-error' : ''}`}
             onClick={toggleBgm}
-            aria-label={bgmPlaying ? '暂停 AI 绝活大会 BGM' : '点击播放 AI 绝活大会 BGM'}
+            aria-label={bgmAria}
             aria-pressed={bgmPlaying}
           >
             <span className="bgm-disc" aria-hidden="true" />
             <span className="bgm-copy">
-              <span className="bgm-kicker pixel">{bgmPlaying ? '正在播放 · 点击暂停' : 'AI 绝活大会 · 专属 BGM'}</span>
-              <span className="bgm-title">{bgmPlaying ? '正在播放《这年绝活同行》' : '点击播放 AI 绝活大会 BGM'}</span>
+              <span className="bgm-kicker pixel">{bgmKicker}</span>
+              <span className="bgm-title">{bgmTitle}</span>
               <span className="bgm-sub">《这年绝活同行》· 我们为这次大会专门写的一首歌</span>
             </span>
             <span className="bgm-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>
