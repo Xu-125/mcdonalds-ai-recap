@@ -1,12 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { CHINA_DOTS, MAP_CITIES } from '../data/chinaMap';
+import CountUp from './CountUp';
 
 type Stop = {
   id: string;
   no: string;
   city: string;
   date: string;
+  count: string;
+  unit: string;
+  tagCount: string;
   note: string;
+  chips: string[];
   x: number;
   y: number;
   labelPos: 'left' | 'top' | 'rightTop' | 'rightBottom';
@@ -16,10 +22,38 @@ type Stop = {
 
 const SH = MAP_CITIES.shanghai;
 const STOPS: Stop[] = [
-  { id: 'hz', no: '01', city: '杭州', date: '07.12', note: '首届 · 297 人冒台风赶来', x: MAP_CITIES.hangzhou[0], y: MAP_CITIES.hangzhou[1], labelPos: 'left', url: 'https://magic.solutionsuite.cn/html-box/vpf1NP4IVW1', linkLabel: '回顾 ↗' },
-  { id: 'bj', no: '02', city: '北京', date: '07.25', note: '1095 人报名 · 628 人到场', x: MAP_CITIES.beijing[0], y: MAP_CITIES.beijing[1], labelPos: 'top', url: 'https://magic.solutionsuite.cn/html-box/vquNrajzYhI', linkLabel: '回顾 ↗' },
-  { id: 'sh1', no: '03', city: '上海', date: '08.01', note: '50 人闭门场 · 聊了 5 小时', x: SH[0] - 3, y: SH[1] - 9, labelPos: 'rightTop', url: 'https://bytedance.feishuapp.com/app/app_17bcrm8gj31/', linkLabel: '回顾 ↗' },
-  { id: 'sh2', no: '04', city: '上海', date: '12.28', note: '40 多位 Builder · 又坐到一起', x: SH[0] + 8, y: SH[1] + 6, labelPos: 'rightBottom', url: '#afterglow', linkLabel: '本期 ↓' },
+  {
+    id: 'hz', no: '01', city: '杭州', date: '07.12',
+    count: '297', unit: '人', tagCount: '297 人',
+    note: '首届 · 台风天赶来',
+    chips: ['60 人现场加入', '24 组共创', '184 条群内拉票'],
+    x: MAP_CITIES.hangzhou[0], y: MAP_CITIES.hangzhou[1], labelPos: 'left',
+    url: 'https://magic.solutionsuite.cn/html-box/vpf1NP4IVW1', linkLabel: '回顾 ↗',
+  },
+  {
+    id: 'bj', no: '02', city: '北京', date: '07.25',
+    count: '628', unit: '人', tagCount: '628 人',
+    note: '1095 人报名，挤满会场',
+    chips: ['52 张桌', '90 分钟 44 件作品', '106 篇散场笔记'],
+    x: MAP_CITIES.beijing[0], y: MAP_CITIES.beijing[1], labelPos: 'top',
+    url: 'https://magic.solutionsuite.cn/html-box/vquNrajzYhI', linkLabel: '回顾 ↗',
+  },
+  {
+    id: 'sh1', no: '03', city: '上海', date: '08.01',
+    count: '50', unit: '人', tagCount: '50 人',
+    note: '闭门场 · 关起门聊了一下午',
+    chips: ['4 个主题', '5 小时', '500+ 张照片'],
+    x: SH[0] - 3, y: SH[1] - 9, labelPos: 'rightTop',
+    url: 'https://bytedance.feishuapp.com/app/app_17bcrm8gj31/', linkLabel: '回顾 ↗',
+  },
+  {
+    id: 'sh2', no: '04', city: '上海', date: '12.28',
+    count: '40+', unit: '位 Builder', tagCount: '40+ 位',
+    note: '回到麦当劳 · 又坐到一起',
+    chips: ['11 组作品', '100 分钟开造', '500 个鸡腿'],
+    x: SH[0] + 8, y: SH[1] + 6, labelPos: 'rightBottom',
+    url: '#afterglow', linkLabel: '本期 ↓',
+  },
 ];
 
 const ROUTE = `M ${STOPS[0].x} ${STOPS[0].y} L ${STOPS[1].x} ${STOPS[1].y} L ${STOPS[2].x} ${STOPS[2].y}`;
@@ -71,7 +105,7 @@ export default function YearRouteMap() {
         return;
       }
       setActive(i);
-    }, 920);
+    }, 1050);
     return () => window.clearInterval(timer);
   }, [lit, manual]);
 
@@ -84,16 +118,41 @@ export default function YearRouteMap() {
 
   return (
     <div ref={rootRef} className={`year-route ${lit ? 'is-lit' : ''}`}>
+      <div className="yrm-stats" aria-label="全年活动数据">
+        <div className="yrm-stat">
+          <strong className="pixel"><CountUp value={1000} /><em>+</em></strong>
+          <span>人次 · 四场合计</span>
+        </div>
+        <div className="yrm-stat">
+          <strong className="pixel"><CountUp value={3} /></strong>
+          <span>座城市</span>
+        </div>
+        <div className="yrm-stat">
+          <strong className="pixel"><CountUp value={4} /></strong>
+          <span>场活动</span>
+        </div>
+      </div>
+
       <div className="yrm-map">
         <div className="yrm-map-glow" aria-hidden="true" />
         <svg viewBox="0 0 960 600" role="img" aria-label="2026 年 AI 绝活大会走过的城市路线：杭州、北京、上海">
           <g className="yrm-dots" aria-hidden="true">
             {CHINA_DOTS.map(([x, y], i) => (
-              <rect key={i} x={x} y={y} width="3.1" height="3.1" />
+              <rect key={i} x={x} y={y} width="3.3" height="3.3" />
             ))}
           </g>
-          <path className="yrm-route" d={ROUTE} pathLength={1} />
+          <path id="yrm-route-path" className="yrm-route" d={ROUTE} pathLength={1} />
           <path className="yrm-route yrm-route--return" d={RETURN_ROUTE} pathLength={1} />
+          <circle className="yrm-comet" r="5.5">
+            <animateMotion dur="3.8s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#yrm-route-path" />
+            </animateMotion>
+          </circle>
+          <circle className="yrm-comet yrm-comet--late" r="3.5">
+            <animateMotion dur="3.8s" begin="1.5s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#yrm-route-path" />
+            </animateMotion>
+          </circle>
         </svg>
         {STOPS.map((s, i) => (
           <a
@@ -106,10 +165,16 @@ export default function YearRouteMap() {
             onClick={() => pick(i)}
             aria-label={`${s.city} ${s.date} ${s.note}，打开当时的回顾`}
           >
+            <span className="yrm-pin-sparks" aria-hidden="true">
+              {Array.from({ length: 10 }, (_, n) => (
+                <i key={n} style={{ '--a': `${n * 36}deg`, '--i': n } as CSSProperties} />
+              ))}
+            </span>
             <span className="yrm-pin-dot" aria-hidden="true" />
             <span className="yrm-pin-tag pixel">
               <span>{s.city}</span>
               <em>{s.date}</em>
+              <b>{s.tagCount}</b>
             </span>
           </a>
         ))}
@@ -118,7 +183,7 @@ export default function YearRouteMap() {
       </div>
 
       <div className="yrm-side">
-        <p className="yrm-kicker pixel">这一年，走过的路</p>
+        <p className="yrm-kicker pixel">三城四场 · 每一站都算数</p>
         <h3 className="yrm-title pixel">从杭州，到北京、上海</h3>
         <ol className="yrm-stops">
           {STOPS.map((s, i) => (
@@ -135,7 +200,14 @@ export default function YearRouteMap() {
                     <strong>{s.city}</strong>
                     <em className="pixel">{s.date}</em>
                   </span>
+                  <span className="yrm-stop-big">
+                    <b className="pixel">{s.count}</b>
+                    <span>{s.unit}</span>
+                  </span>
                   <span className="yrm-stop-note">{s.note}</span>
+                  <span className="yrm-stop-chips">
+                    {s.chips.map((chip) => <span key={chip}>{chip}</span>)}
+                  </span>
                 </span>
               </button>
               <a

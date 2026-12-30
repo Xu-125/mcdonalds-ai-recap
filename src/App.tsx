@@ -14,7 +14,7 @@ import AwardCarousel from './components/AwardCarousel';
 import CountUp from './components/CountUp';
 import PixelBurst from './components/PixelBurst';
 import TalksVisual from './components/TalksVisual';
-import PixelChickenGrid from './components/PixelChickenGrid';
+import FloatingDrumsticks from './components/FloatingDrumsticks';
 import VoteChart from './components/VoteChart';
 import './App.css';
 
@@ -312,6 +312,7 @@ export function App() {
         </section>
 
         <section className="afterglow-story" id="afterglow">
+          <FloatingDrumsticks />
           <div className="container">
             <div className="story-head reveal">
               <p className="chapter-eyebrow pixel">01 / 散场以后</p>
@@ -345,13 +346,9 @@ export function App() {
                   </div>
                 </article>
               </div>
-              <p className="ag-line reveal">晚上 7:40，合影拍完，<em>群里的消息还没停。</em></p>
-              <div className="ag-chicken reveal">
-                <div className="ag-chicken-head">
-                  <div className="ag-chicken-num"><CountUp value={500} /><span>个鸡腿</span></div>
-                  <p>500 个像素鸡腿 · 给忙了一整年的人</p>
-                </div>
-                <PixelChickenGrid />
+              <div className="ag-side">
+                <p className="ag-line reveal">晚上 7:40，合影拍完，<em>群里的消息还没停。</em></p>
+                <p className="ag-chicken-note reveal"><span aria-hidden="true">🍗</span> <b className="pixel">500</b> 个香喷喷的鸡腿，飘过这个下午。</p>
               </div>
             </div>
           </div>
