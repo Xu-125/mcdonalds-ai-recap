@@ -1,44 +1,28 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Menu, X } from 'lucide-react';
-import { LINKS, PROJECTS, SKILLS } from './data/recap';
-import type { PhotoItem } from './data/recap';
-import { AWARD_PHOTOS, GALAXY_PEOPLE } from './data/galaxy';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { LINKS } from './data/recap';
 import PixelSky from './components/PixelSky';
 import GlobalFireworks from './components/GlobalFireworks';
 import NeonCity from './components/NeonCity';
 import YearRouteMap from './components/YearRouteMap';
-import PraiseDanmaku from './components/PraiseDanmaku';
-import PeopleGalaxy from './components/PeopleGalaxy';
-import StatsBoard from './components/StatsBoard';
-import PhotoTimeline from './components/PhotoTimeline';
-import AwardCarousel from './components/AwardCarousel';
+import AfterglowSection from './components/AfterglowSection';
+import FriendsSection from './components/FriendsSection';
+import TalksSection from './components/TalksSection';
+import WorkflowsSection from './components/WorkflowsSection';
+import HackathonSection from './components/HackathonSection';
+import KioskSection from './components/KioskSection';
+import TakeawaySection from './components/TakeawaySection';
 import './App.css';
 
 const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
 
 const NAV_ITEMS = [
-  { id: 'day', label: '现场' },
-  { id: 'voices', label: '席间' },
-  { id: 'works', label: '作品' },
-  { id: 'tools', label: '工具' },
+  { id: 'afterglow', label: '散场后' },
+  { id: 'talks', label: '聊什么' },
+  { id: 'hackathon', label: '交作业' },
+  { id: 'kiosk', label: '作品' },
+  { id: 'takeaway', label: '带走' },
 ];
-
-const SKILL_CHIPS: Record<string, string> = {
-  S02: 'gzh-design',
-  S03: 'cangjie · 仓颉',
-  S04: 'z-skills',
-  S05: 'esther-design',
-  S06: 'hotspots',
-  S07: 'xiangruiai',
-  S08: 'publish-check',
-  S09: 'xhs-cover',
-  S10: 'linyuebanzi',
-  S11: 'hyperframes',
-  S12: 'canghe-skills',
-  S13: 'BB-Video',
-};
-
-const WORK_PROJECTS = PROJECTS.filter((p) => p.id !== 'p11');
 
 function JointLogo() {
   return (
@@ -51,80 +35,11 @@ function JointLogo() {
   );
 }
 
-function PixelDivider() {
-  const items = useMemo(() => Array.from({ length: 25 }, (_, i) => ({
-    w: i % 6 === 0 ? 8 : 4,
-    o: i % 6 === 0 ? 0.85 : 0.32,
-  })), []);
-  return (
-    <div className="pixel-divider" aria-hidden="true">
-      {items.map((it, i) => (
-        <i key={i} style={{ width: it.w, height: it.w, opacity: it.o }} />
-      ))}
-    </div>
-  );
-}
-
-function Lightbox({ items, index, onClose, onIndex }: { items: PhotoItem[]; index: number; onClose: () => void; onIndex: (i: number) => void }) {
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const indexRef = useRef(index);
-  useEffect(() => { indexRef.current = index; }, [index]);
-
-  useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    const prevFocus = document.activeElement as HTMLElement | null;
-    document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowRight') onIndex((indexRef.current + 1) % items.length);
-      if (e.key === 'ArrowLeft') onIndex((indexRef.current - 1 + items.length) % items.length);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-      prevFocus?.focus();
-    };
-  }, [items.length, onClose, onIndex]);
-
-  const item = items[index];
-  return (
-    <div className="lightbox-backdrop" onClick={onClose}>
-      <div className="lightbox" role="dialog" aria-modal="true" aria-label="照片预览" onClick={(e) => e.stopPropagation()}>
-        <button ref={closeRef} type="button" className="lb-close" onClick={onClose} aria-label="关闭"><X size={24} /></button>
-        <button type="button" className="lb-arrow lb-prev" onClick={() => onIndex((index - 1 + items.length) % items.length)} aria-label="上一张"><ChevronLeft size={28} /></button>
-        <img src={media(item.src)} alt={item.title} />
-        <button type="button" className="lb-arrow lb-next" onClick={() => onIndex((index + 1) % items.length)} aria-label="下一张"><ChevronRight size={28} /></button>
-        <span className="lb-count pixel">{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
-      </div>
-    </div>
-  );
-}
-
-const AWARD_LIGHTBOX_ITEMS: PhotoItem[] = AWARD_PHOTOS.map((a) => ({
-  src: a.src,
-  title: `${a.label} ${a.detail}`,
-  tag: a.label,
-  category: '颁奖',
-  caption: a.detail,
-}));
-
-export function App() {
+function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [lightbox, setLightbox] = useState<{ items: PhotoItem[]; index: number } | null>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const finaleVideoRef = useRef<HTMLVideoElement>(null);
-  const filmVideoRef = useRef<HTMLVideoElement>(null);
-
-  const closeLightbox = useCallback(() => setLightbox(null), []);
-  const changeLightbox = useCallback((i: number) => setLightbox((prev) => (prev ? { ...prev, index: i } : null)), []);
-
-  const openSingle = useCallback((src: string) => {
-    const item: PhotoItem = { src, title: '作品画面', tag: '', category: 'Demo', caption: '' };
-    setLightbox({ items: [item], index: 0 });
-  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -142,22 +57,6 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const videos = [heroVideoRef.current, finaleVideoRef.current, filmVideoRef.current].filter((v): v is HTMLVideoElement => Boolean(v));
-    if (!videos.length) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const v = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting && !reduce) v.play().catch(() => {});
-        else v.pause();
-      });
-    }, { threshold: 0.15 });
-    videos.forEach((v) => obs.observe(v));
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    // first user gesture unlocks muted video playback even in strict webviews
     const unlock = () => {
       [heroVideoRef.current, finaleVideoRef.current].forEach((v) => {
         if (v && v.paused) v.play().catch(() => {});
@@ -247,109 +146,17 @@ export function App() {
               <p>2026 年，AI 绝活大会从杭州走到北京、上海。一路上，我们遇见了许多创造者和开发者，也慢慢从初次见面，成了常常惦记彼此的朋友。</p>
               <p>12 月 28 日，40 多位 Builder 又坐到了一起。分享、开放麦、开造、交作业，一个下午从聊想法走到动手做东西。活动散场了，大家还在朋友圈和聊天框里接着聊——<strong>这次回顾，就从散场以后说起。</strong></p>
             </div>
-            <a className="prologue-down pixel" href="#day"><span>继续往下看</span><i aria-hidden="true" /></a>
+            <a className="prologue-down pixel" href="#afterglow"><span>继续往下看</span><i aria-hidden="true" /></a>
           </div>
         </section>
 
-        <section className="day" id="day">
-          <div className="container">
-            <StatsBoard />
-            <h2 className="simple-title pixel">这一天</h2>
-            <PhotoTimeline onOpen={(items, index) => setLightbox({ items, index })} />
-            <div className="day-film">
-              <video ref={filmVideoRef} className="day-film-video" src={media('roundtable-film.mp4')} muted loop playsInline preload="metadata" aria-label="AI 绝活大会圆弧宣传片" />
-            </div>
-          </div>
-        </section>
-
-        <PixelDivider />
-
-        <section className="wine-chapter" id="voices">
-          <div className="praise-block">
-            <div className="container">
-              <p className="chapter-eyebrow pixel">真实原声 · 豆包工作</p>
-              <h2 className="simple-title pixel">收到了很多真诚的反馈</h2>
-            </div>
-            <PraiseDanmaku />
-          </div>
-
-          <div className="container">
-            <div className="people" aria-labelledby="people-title">
-              <h2 id="people-title" className="people-title pixel">同桌的人</h2>
-              <PeopleGalaxy people={GALAXY_PEOPLE} />
-
-              <button
-                type="button"
-                className="group-poster"
-                onClick={() => setLightbox({
-                  items: [{ src: 'all-clear-banner.webp', title: 'ALL CLEAR! 群像插画', tag: 'ALL CLEAR', category: '现场', caption: '' }],
-                  index: 0,
-                })}
-                aria-label="放大查看 ALL CLEAR 群像插画"
-              >
-                <img src={media('all-clear-banner.webp')} alt="ALL CLEAR! 豆包工作与 AI 绝活大会群像插画" loading="lazy" />
-                <span className="group-poster-tag pixel">ALL CLEAR · 全员通关</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <PixelDivider />
-
-        <section className="works" id="works">
-          <div className="container">
-            <p className="chapter-eyebrow pixel">100 分钟 · 同一道题：羊</p>
-            <h2 className="simple-title pixel">围着一只羊</h2>
-            <AwardCarousel projects={WORK_PROJECTS} onOpenImage={openSingle} />
-
-            <div className="award-moments" aria-labelledby="award-moments-title">
-              <h3 id="award-moments-title" className="award-moments-title pixel">得奖时刻</h3>
-              <div className="award-grid">
-                {AWARD_PHOTOS.map((a, i) => (
-                  <button
-                    type="button"
-                    key={a.src}
-                    className={`award-shot ${i === 0 ? 'award-shot--hero' : ''}`}
-                    onClick={() => setLightbox({ items: AWARD_LIGHTBOX_ITEMS, index: i })}
-                  >
-                    <img src={media(a.src)} alt={a.label} loading="lazy" />
-                    <span className="award-shot-caption">
-                      <strong className="pixel">{a.label}</strong>
-                      <em>{a.detail}</em>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="tools" id="tools">
-          <div className="container">
-            <div className="tools-compact">
-              <div className="tools-head">
-                <h2 className="tools-title pixel">书与工具</h2>
-                <span className="tools-credit pixel">豆包工作提供创作支持</span>
-              </div>
-              <a className="bluebook-line" href={LINKS.bluebook} target="_blank" rel="noreferrer">
-                <span className="pixel">《豆包工作蓝皮书》</span>
-                <span className="pixel">在线阅读 <ArrowUpRight size={14} /></span>
-              </a>
-              <div className="skill-chips">
-                {SKILLS.filter((s) => SKILL_CHIPS[s.id]).map((s) => (
-                  <a className="skill-chip pixel" key={s.id} href={s.url} target="_blank" rel="noreferrer">
-                    {SKILL_CHIPS[s.id]} <ArrowUpRight size={11} />
-                  </a>
-                ))}
-              </div>
-              <div className="guide-links">
-                <a className="text-link" href={LINKS.guide} target="_blank" rel="noreferrer">参会指南 <ArrowUpRight size={14} /></a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-
+        <AfterglowSection />
+        <FriendsSection />
+        <TalksSection />
+        <WorkflowsSection />
+        <HackathonSection />
+        <KioskSection />
+        <TakeawaySection />
       </main>
 
       <footer className="finale">
@@ -384,8 +191,6 @@ export function App() {
           </div>
         </div>
       </footer>
-
-      {lightbox && <Lightbox items={lightbox.items} index={lightbox.index} onClose={closeLightbox} onIndex={changeLightbox} />}
     </>
   );
 }
