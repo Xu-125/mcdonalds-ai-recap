@@ -113,12 +113,24 @@ export function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightbox, setLightbox] = useState<{ items: PhotoItem[]; index: number } | null>(null);
+  const [bgmPlaying, setBgmPlaying] = useState(false);
+  const bgmRef = useRef<HTMLAudioElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const finaleVideoRef = useRef<HTMLVideoElement>(null);
   const filmVideoRef = useRef<HTMLVideoElement>(null);
 
   const closeLightbox = useCallback(() => setLightbox(null), []);
   const changeLightbox = useCallback((i: number) => setLightbox((prev) => (prev ? { ...prev, index: i } : null)), []);
+
+  const toggleBgm = () => {
+    const audio = bgmRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play().catch(() => setBgmPlaying(false));
+    } else {
+      audio.pause();
+    }
+  };
 
   const openSingle = useCallback((src: string) => {
     const item: PhotoItem = { src, title: '作品画面', tag: '', category: 'Demo', caption: '' };
@@ -216,6 +228,30 @@ export function App() {
                 <span className="sr-only">辛苦一年，加个鸡腿！</span>
                 <img className="huazi-img" src={media('huazi-title.webp')} alt="" />
               </h1>
+              <button
+                type="button"
+                className={`bgm-player ${bgmPlaying ? 'is-playing' : ''}`}
+                onClick={toggleBgm}
+                aria-label={bgmPlaying ? '暂停 AI 绝活大会 BGM' : '点击播放 AI 绝活大会 BGM'}
+                aria-pressed={bgmPlaying}
+              >
+                <span className="bgm-disc" aria-hidden="true" />
+                <span className="bgm-copy">
+                  <span className="bgm-kicker pixel">{bgmPlaying ? '正在播放 · 点击暂停' : 'AI 绝活大会 · 专属 BGM'}</span>
+                  <span className="bgm-title">{bgmPlaying ? '正在播放《这年绝活同行》' : '点击播放 AI 绝活大会 BGM'}</span>
+                  <span className="bgm-sub">《这年绝活同行》· 我们为这次大会专门写的一首歌</span>
+                </span>
+                <span className="bgm-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+              </button>
+              <audio
+                ref={bgmRef}
+                src={media('juehuo-bgm.m4a')}
+                loop
+                preload="metadata"
+                onPlay={() => setBgmPlaying(true)}
+                onPause={() => setBgmPlaying(false)}
+                onEnded={() => setBgmPlaying(false)}
+              />
               <a className="quiet-down pixel" href="#prologue"><span>活动回顾</span><i aria-hidden="true" /></a>
             </div>
             <div className="mascot-art">
