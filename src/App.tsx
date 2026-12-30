@@ -6,7 +6,7 @@ import { AWARD_PHOTOS, GALAXY_PEOPLE } from './data/galaxy';
 import PixelSky from './components/PixelSky';
 import GlobalFireworks from './components/GlobalFireworks';
 import NeonCity from './components/NeonCity';
-import IntroTimeline from './components/IntroTimeline';
+import YearRouteMap from './components/YearRouteMap';
 import PraiseDanmaku from './components/PraiseDanmaku';
 import PeopleGalaxy from './components/PeopleGalaxy';
 import StatsBoard from './components/StatsBoard';
@@ -113,15 +113,6 @@ const AWARD_LIGHTBOX_ITEMS: PhotoItem[] = AWARD_PHOTOS.map((a) => ({
 export function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [introDone, setIntroDone] = useState(false);
-  const finishIntro = useCallback(() => {
-    setIntroDone(true);
-    window.setTimeout(() => {
-      const v = heroVideoRef.current;
-      if (!v) return;
-      try { v.currentTime = 0; v.play().catch(() => {}); } catch { /* ignore */ }
-    }, 80);
-  }, []);
   const [lightbox, setLightbox] = useState<{ items: PhotoItem[]; index: number } | null>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const finaleVideoRef = useRef<HTMLVideoElement>(null);
@@ -192,7 +183,6 @@ export function App() {
     <>
       <GlobalFireworks />
       <NeonCity />
-      {!introDone && <IntroTimeline onDone={finishIntro} />}
 
       <nav className={`nav ${navSolid ? 'nav--solid' : ''}`} aria-label="主导航">
         <div className="nav-inner">
@@ -216,7 +206,7 @@ export function App() {
       </nav>
 
       <main>
-        <header className={`hero ${introDone ? 'is-in' : ''}`} id="top">
+        <header className="hero is-in" id="top">
           <div className="hero-halo" aria-hidden="true" />
           <div className="hero-grain" aria-hidden="true" />
           <PixelSky />
@@ -227,7 +217,7 @@ export function App() {
                 <span className="sr-only">辛苦一年，加个鸡腿！</span>
                 <img className="huazi-img" src={media('huazi-title.webp')} alt="" />
               </h1>
-              <a className="quiet-down pixel" href="#day"><span>活动回顾</span><i aria-hidden="true" /></a>
+              <a className="quiet-down pixel" href="#prologue"><span>活动回顾</span><i aria-hidden="true" /></a>
             </div>
             <div className="mascot-art">
               <video
@@ -245,6 +235,21 @@ export function App() {
             </div>
           </div>
         </header>
+
+        <section className="prologue" id="prologue">
+          <div className="container">
+            <div className="prologue-head">
+              <p className="chapter-eyebrow pixel">2026 · AI 绝活大会</p>
+              <h2 className="prologue-title pixel">这一年，我们走过的路</h2>
+            </div>
+            <YearRouteMap />
+            <div className="prologue-copy">
+              <p>2026 年，AI 绝活大会从杭州走到北京、上海。一路上，我们遇见了许多创造者和开发者，也慢慢从初次见面，成了常常惦记彼此的朋友。</p>
+              <p>12 月 28 日，40 多位 Builder 又坐到了一起。分享、开放麦、开造、交作业，一个下午从聊想法走到动手做东西。活动散场了，大家还在朋友圈和聊天框里接着聊——<strong>这次回顾，就从散场以后说起。</strong></p>
+            </div>
+            <a className="prologue-down pixel" href="#day"><span>继续往下看</span><i aria-hidden="true" /></a>
+          </div>
+        </section>
 
         <section className="day" id="day">
           <div className="container">
@@ -351,8 +356,13 @@ export function App() {
         <PixelSky />
         <div className="container finale-inner">
           <div className="finale-content">
-            <p className="finale-date pixel">12.28</p>
-            <h2 className="pixel">辛苦一年，<br />加个鸡腿。</h2>
+            <p className="finale-date pixel">2026 → 2027</p>
+            <h2 className="pixel">辛苦一年，<br />给自己加个鸡腿。</h2>
+            <div className="finale-copy">
+              <p>这一年，我们见过 628 个人带着电脑坐满会场，也见过 297 个人在台风天赶来；在上海，50 个人关起门聊了 5 个小时。到了年末，又有 40 多位朋友聚到一起，聊得投入，也做出了新的东西。</p>
+              <p>辛苦一年，给自己加个鸡腿。希望这一年，你收获了自己的新绝活，也认识了更多能一起接着造的朋友。</p>
+              <p className="finale-2027 pixel">2027，AI 绝活大会继续陪伴。</p>
+            </div>
             <p className="finale-credit pixel">全程由豆包工作提供创作支持</p>
             <div className="finale-links">
               <a href={LINKS.album} target="_blank" rel="noreferrer">现场相册 <ArrowUpRight size={15} /></a>
