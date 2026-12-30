@@ -259,7 +259,7 @@ export function App() {
             <div className="afterglow-layout">
               <div className="story-copy">
                 <p className="story-lead">晚上 7 点 40 分，拍完合影，麦当劳二楼的桌子还没收，群里已经弹出一条条新消息。</p>
-                <p>李祥瑞在朋友圈写：“辛苦了一年，加个鸡腿吧🍗 这次豆包工作买单，鸡腿、汉堡、薯条和 token 都管够。”有人晒战利品，有人发刚做完的作品，也有人反复说，年底还能在这儿见到老朋友，真好。</p>
+                <p>李祥瑞在朋友圈写：“辛苦了一年，加个鸡腿吧🍗 这次豆包工作买单，鸡腿、汉堡、薯条和 token 都管够。”那天现场还抽了 100 个鸡腿，有人晒战利品，有人发刚做完的作品，也有人反复说，年底还能在这儿见到老朋友，真好。</p>
               </div>
               <div className="afterglow-quotes">
                 <figure>
@@ -293,7 +293,8 @@ export function App() {
             <div className="story-head story-head--day">
               <p className="chapter-eyebrow pixel">02 / 12.28 · 上海</p>
               <h2 className="simple-title pixel">那天下午，大家坐到了一起</h2>
-              <p className="story-lede">中午一点，麦当劳新梅广场店二楼开始热闹起来。没有演讲台，也没有展板，40 多位 AI Builder 带着电脑坐下来，像来朋友家吃饭。有人从杭州、北京一路认识过来，也有人是第一次见面。</p>
+              <p className="story-lede">下午一点，麦当劳新梅广场店二楼开始进人。签到时不发票，发一副镭射塔罗牌——相同数字、不同花色的一桌，多出来的国王和王后拼在一起。有人举着牌满场找队友，有人先在打卡镜前拍了张拍立得。</p>
+              <p className="story-lede">两点，四十多位 AI Builder 坐满了。主持人开口第一句是：“今天是 2026 年最后一个周一。本来是一周里班味最重的时候，今天咱们坐在麦当劳，先给忙了一整年的自己加个鸡腿。” 有人从杭州、北京一路认识过来，也有人是第一次见面。</p>
             </div>
             <PhotoTimeline onOpen={(items, index) => setLightbox({ items, index })} />
             <div className="day-film">
@@ -338,13 +339,31 @@ export function App() {
 
         <PixelDivider />
 
+        <section className="talks-interlude" id="talks">
+          <div className="container">
+            <div className="story-head">
+              <p className="chapter-eyebrow pixel">04 / 14:50 圆桌 · 15:30 开放麦</p>
+              <h2 className="simple-title pixel">他们到底在聊什么</h2>
+            </div>
+            <div className="talks-story">
+              <p className="story-lead">14:50，五位《豆包工作蓝皮书》联创坐下来。过去一年，他们评测了 158 款主流模型——国外 76 款、国内 82 款。聊到最后，反复出现的一句话是：AI 正在从「能聊」变成「能交付」。</p>
+              <blockquote className="talk-pull">“飞书就像一家线上的公司，豆包工作相当于这家公司的大总管。”<cite>摸鱼小李 · 圆桌</cite></blockquote>
+              <p>甲木接着说，飞书加豆包工作，归到一个词就是 AI 时代的数据资产沉淀；袋鼠帝说，让 AI 更好工作的第一步，永远是承接上下文。没有谁在讲概念，讲的都是自己每天怎么把活交出去。</p>
+              <p>15:30，麦克风递给台下。Table for Six 的詹子扬讲了一个反直觉的产品——《有时好的 AI 产品不必让人知道它是 AI》：两个非技术人员花一周做出初版，十几个人跑出百人规模。泛函把招聘做到 90% 自动化，每天回 300–500 条私信；Esther不二和蔡不菜，两个前同事先后裸辞，把文科生的脆弱感做成产品，小红书从 3 万涨到 10 万粉。</p>
+              <p>最后上台的老胡，是零代码基础的前货拉拉司机。一台战损版 MacBook、69 元入坑，他带着 100 多位零基础大一新生，做出了 57 件反诈 AIGC 作品。他拿起鸡腿麦克风说：“遇事不懂问豆包，满屏洋文找豆包，撞见术语弹报错——干脆直接甩豆包！”</p>
+              <p>台上不一定每次都丝滑。分享超时、台下走神，主持人抽了一轮麦克风奖品，把大家叫回座位；等老胡开口，场子又热了起来。16:30，大家休息十分钟，吃点东西。下一轮，就没有人只是坐着听了。</p>
+            </div>
+          </div>
+        </section>
+
         <section className="works" id="works">
           <div className="container">
             <div className="story-head story-head--works">
-              <p className="chapter-eyebrow pixel">04 / 16:40 开造 · 18:30 加鸡腿</p>
+              <p className="chapter-eyebrow pixel">05 / 16:40 开造 · 18:30 加鸡腿</p>
               <h2 className="simple-title pixel">围着一只羊</h2>
-              <p className="story-lede">下午 4 点 40 分，题目发下来：一只羊。100 分钟，自由组队。有人画草图，有人改方案，也有人把刚想到的点子整个推翻。傍晚 6 点 20 分交作业，6 点半，大家举起鸡腿牌开始投票。</p>
-              <p className="story-lede story-lede--aside">11 组作品，14 票把第 10 组的《一织到底》送上第一。可那天更让人记住的，是每个组员站到台前，用 3 分钟讲清楚自己做了一个什么东西。</p>
+              <p className="story-lede">下午 4 点 40 分，题目发下来：一只羊。100 分钟，自由组队。餐厅的桌子变成了临时工位：有人画草图，有人写代码，也有人把刚想到的点子整个推翻。6 点 20 分，100 分钟到点；6 点半，大家举起鸡腿牌，开始投票。</p>
+              <p className="story-lede">11 组作品，每组 3 分钟。第 10 组的《一织到底》把羊做成一家 3D 羊毛毡店：剪羊毛、挑颜色、织围巾，剃满 100% 还能解锁同款，再加 15 款图鉴和拼单裂变。PRD 和 3D 毛毡视觉交给豆包工作，半小时出了首版。最后，14 票，全场最高，毕导也投了 1 票。</p>
+              <p className="story-lede story-lede--aside">可那天更让人记住的，是每个组员站到台前，用 3 分钟讲清楚自己做了一个什么东西。</p>
             </div>
             <AwardCarousel projects={WORK_PROJECTS} onOpenImage={openSingle} />
 
