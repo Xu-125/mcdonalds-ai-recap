@@ -9,7 +9,6 @@ import NeonCity from './components/NeonCity';
 import YearRouteMap from './components/YearRouteMap';
 import PraiseDanmaku from './components/PraiseDanmaku';
 import PeopleGalaxy from './components/PeopleGalaxy';
-import StatsBoard from './components/StatsBoard';
 import PhotoTimeline from './components/PhotoTimeline';
 import AwardCarousel from './components/AwardCarousel';
 import './App.css';
@@ -18,7 +17,7 @@ const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
 
 const NAV_ITEMS = [
   { id: 'day', label: '现场' },
-  { id: 'voices', label: '席间' },
+  { id: 'voices', label: '同桌' },
   { id: 'works', label: '作品' },
   { id: 'tools', label: '工具' },
 ];
@@ -247,14 +246,55 @@ export function App() {
               <p>2026 年，AI 绝活大会从杭州走到北京、上海。一路上，我们遇见了许多创造者和开发者，也慢慢从初次见面，成了常常惦记彼此的朋友。</p>
               <p>12 月 28 日，40 多位 Builder 又坐到了一起。分享、开放麦、开造、交作业，一个下午从聊想法走到动手做东西。活动散场了，大家还在朋友圈和聊天框里接着聊——<strong>这次回顾，就从散场以后说起。</strong></p>
             </div>
-            <a className="prologue-down pixel" href="#day"><span>继续往下看</span><i aria-hidden="true" /></a>
+            <a className="prologue-down pixel" href="#afterglow"><span>继续往下看</span><i aria-hidden="true" /></a>
+          </div>
+        </section>
+
+        <section className="afterglow-story" id="afterglow">
+          <div className="container">
+            <div className="story-head">
+              <p className="chapter-eyebrow pixel">01 / 散场以后</p>
+              <h2 className="simple-title pixel">还不想散场</h2>
+            </div>
+            <div className="afterglow-layout">
+              <div className="story-copy">
+                <p className="story-lead">晚上 7 点 40 分，拍完合影，麦当劳二楼的桌子还没收，群里已经弹出一条条新消息。</p>
+                <p>李祥瑞在朋友圈写：“辛苦了一年，加个鸡腿吧🍗 这次豆包工作买单，鸡腿、汉堡、薯条和 token 都管够。”有人晒战利品，有人发刚做完的作品，也有人反复说，年底还能在这儿见到老朋友，真好。</p>
+              </div>
+              <div className="afterglow-quotes">
+                <figure>
+                  <img src={media('avatar-li-xiangrui.webp')} alt="" />
+                  <div>
+                    <blockquote>“大家也真个个豆有绝活，真没想到年底还能在这儿再见到老胡，开心～”</blockquote>
+                    <figcaption>李祥瑞 · 朋友圈</figcaption>
+                  </div>
+                </figure>
+                <figure>
+                  <img src={media('avatar-tutu-elle.webp')} alt="" />
+                  <div>
+                    <blockquote>“居然直接发给她就可以兑换诶”“如此之智慧的豆包工作”</blockquote>
+                    <figcaption>图图 Elle · 聊天框</figcaption>
+                  </div>
+                </figure>
+                <figure>
+                  <img src={media('avatar-bamboo-aizhuzishuo.webp')} alt="" />
+                  <div>
+                    <blockquote>“你们的活动办得好 hhh”“请毕导真的太有眼光了！”</blockquote>
+                    <figcaption>AI 竹子说 · 聊天框</figcaption>
+                  </div>
+                </figure>
+              </div>
+            </div>
           </div>
         </section>
 
         <section className="day" id="day">
           <div className="container">
-            <StatsBoard />
-            <h2 className="simple-title pixel">这一天</h2>
+            <div className="story-head story-head--day">
+              <p className="chapter-eyebrow pixel">02 / 12.28 · 上海</p>
+              <h2 className="simple-title pixel">那天下午，大家坐到了一起</h2>
+              <p className="story-lede">中午一点，麦当劳新梅广场店二楼开始热闹起来。没有演讲台，也没有展板，40 多位 AI Builder 带着电脑坐下来，像来朋友家吃饭。有人从杭州、北京一路认识过来，也有人是第一次见面。</p>
+            </div>
             <PhotoTimeline onOpen={(items, index) => setLightbox({ items, index })} />
             <div className="day-film">
               <video ref={filmVideoRef} className="day-film-video" src={media('roundtable-film.mp4')} muted loop playsInline preload="metadata" aria-label="AI 绝活大会圆弧宣传片" />
@@ -275,7 +315,9 @@ export function App() {
 
           <div className="container">
             <div className="people" aria-labelledby="people-title">
-              <h2 id="people-title" className="people-title pixel">同桌的人</h2>
+              <p className="chapter-eyebrow pixel">03 / 同桌的人</p>
+              <h2 id="people-title" className="people-title pixel">原来他们也来了</h2>
+              <p className="story-lede story-lede--center">过去一年，你可能刷到过他们中的很多人：写蓝皮书的、做开源 Skills 的、把 AI 用进公司的，也有第一次见面的新朋友。转一转星球，点开头像，去他们主页看看。</p>
               <PeopleGalaxy people={GALAXY_PEOPLE} />
 
               <button
@@ -298,8 +340,12 @@ export function App() {
 
         <section className="works" id="works">
           <div className="container">
-            <p className="chapter-eyebrow pixel">100 分钟 · 同一道题：羊</p>
-            <h2 className="simple-title pixel">围着一只羊</h2>
+            <div className="story-head story-head--works">
+              <p className="chapter-eyebrow pixel">04 / 16:40 开造 · 18:30 加鸡腿</p>
+              <h2 className="simple-title pixel">围着一只羊</h2>
+              <p className="story-lede">下午 4 点 40 分，题目发下来：一只羊。100 分钟，自由组队。有人画草图，有人改方案，也有人把刚想到的点子整个推翻。傍晚 6 点 20 分交作业，6 点半，大家举起鸡腿牌开始投票。</p>
+              <p className="story-lede story-lede--aside">11 组作品，14 票把第 10 组的《一织到底》送上第一。可那天更让人记住的，是每个组员站到台前，用 3 分钟讲清楚自己做了一个什么东西。</p>
+            </div>
             <AwardCarousel projects={WORK_PROJECTS} onOpenImage={openSingle} />
 
             <div className="award-moments" aria-labelledby="award-moments-title">

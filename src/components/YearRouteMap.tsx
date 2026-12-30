@@ -38,14 +38,23 @@ export default function YearRouteMap() {
       setActive(3);
       return;
     }
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      setLit(true);
+      obs.disconnect();
+      window.clearTimeout(fallback);
+    };
     const obs = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        setLit(true);
-        obs.disconnect();
-      }
-    }, { threshold: 0.28 });
+      if (entries.some((e) => e.isIntersecting)) go();
+    }, { threshold: 0.12, rootMargin: '0px 0px -4% 0px' });
     obs.observe(el);
-    return () => obs.disconnect();
+    const fallback = window.setTimeout(go, 650);
+    return () => {
+      window.clearTimeout(fallback);
+      obs.disconnect();
+    };
   }, []);
 
   useEffect(() => {
