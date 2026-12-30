@@ -4,6 +4,8 @@ const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}`;
 
 const DURATION = 62;
 const END_POS = 0.58;
+const FAST_TIME = 0.05;
+const FAST_Y = 0.34;
 
 const ALBUM = {
   hangzhou: 'https://m.alltuu.com/album/a435ad1120fe1198f3f93c400eba08f3/?menu=live',
@@ -83,13 +85,20 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 export default function FinaleCredits() {
   const rootRef = useRef<HTMLDivElement>(null);
   const reelRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{ startY: number; startProgress: number; travel: number } | null>(null);
-  const progressRef = useRef(0);
+  const dragRef = useRef<{ startY: number; startPos: number; travel: number; vh: number } | null>(null);
+  const dragPosRef = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [runKey, setRunKey] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [dragPos, setDragPos] = useState(0);
+  const [playT, setPlayT] = useState(0);
   const [metrics, setMetrics] = useState<{ vh: number; h: number } | null>(null);
+
+  const posToTime = (pos: number, vh: number, travel: number) => {
+    const fastPos = ((1 - FAST_Y) * vh) / travel;
+    if (pos <= fastPos) return clamp01((pos / fastPos) * FAST_TIME);
+    return clamp01(FAST_TIME + ((pos - fastPos) / (1 - fastPos)) * (1 - FAST_TIME));
+  };
 
   useEffect(() => {
     const el = rootRef.current;
@@ -109,8 +118,9 @@ export default function FinaleCredits() {
   }, [runKey]);
 
   const replay = () => {
-    progressRef.current = 0;
-    setProgress(0);
+    dragPosRef.current = 0;
+    setDragPos(0);
+    setPlayT(0);
     setDragging(false);
     dragRef.current = null;
     setPlaying(false);
@@ -142,11 +152,12 @@ export default function FinaleCredits() {
         ty = vh;
       }
     }
-    const startProgress = clamp01((vh - ty) / travel);
-    dragRef.current = { startY: e.clientY, startProgress, travel };
-    progressRef.current = startProgress;
+    const startPos = clamp01((vh - ty) / travel);
+    dragRef.current = { startY: e.clientY, startPos, travel, vh };
+    dragPosRef.current = startPos;
     setMetrics({ vh, h });
-    setProgress(startProgress);
+    setDragPos(startPos);
+    setPlayT(posToTime(startPos, vh, travel));
     setDragging(true);
     setPlaying(true);
     try {
@@ -160,15 +171,16 @@ export default function FinaleCredits() {
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag) return;
-    const next = clamp01(drag.startProgress - (e.clientY - drag.startY) / drag.travel);
-    progressRef.current = next;
-    setProgress(next);
+    const next = clamp01(drag.startPos - (e.clientY - drag.startY) / drag.travel);
+    dragPosRef.current = next;
+    setDragPos(next);
   };
 
   const endDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current) return;
+    const drag = dragRef.current;
+    if (!drag) return;
     dragRef.current = null;
-    setProgress(progressRef.current);
+    setPlayT(posToTime(dragPosRef.current, drag.vh, drag.travel));
     setDragging(false);
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
@@ -179,10 +191,10 @@ export default function FinaleCredits() {
 
   const reelStyle: CSSProperties = dragging && metrics
     ? {
-        transform: `translate(-50%, ${metrics.vh - (metrics.vh * (1 - END_POS) + metrics.h) * progress}px)`,
+        transform: `translate(-50%, ${metrics.vh - (metrics.vh * (1 - END_POS) + metrics.h) * dragPos}px)`,
         animation: 'none',
       }
-    : { animationDelay: `-${progress * DURATION}s` };
+    : { animationDelay: `-${playT * DURATION}s` };
 
   return (
     <div

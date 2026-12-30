@@ -7210,3 +7210,10 @@ main { position: relative; z-index: 2; }
 .cinema-intro {
   background: linear-gradient(180deg, rgba(25, 6, 9, 0.86) 0%, rgba(21, 6, 9, 0.58) 46%, rgba(10, 3, 5, 0) 100%);
 }
+
+/* ===== Cinematic finale: quick lead-in, then a gentler scroll ===== */
+@keyframes creditsRoll {
+  0% { transform: translate(-50%, 100svh); }
+  5% { transform: translate(-50%, 34svh); }
+  100% { transform: translate(-50%, calc(-100% + 58svh)); }
+}
