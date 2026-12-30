@@ -145,6 +145,26 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    const resetTop = () => {
+      if (!window.location.hash) window.scrollTo(0, 0);
+    };
+    resetTop();
+    const timer = window.setTimeout(resetTop, 80);
+    const onLoad = () => resetTop();
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) resetTop();
+    };
+    window.addEventListener('load', onLoad);
+    window.addEventListener('pageshow', onPageShow);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('load', onLoad);
+      window.removeEventListener('pageshow', onPageShow);
+    };
+  }, []);
+
+  useEffect(() => {
     let ticking = false;
     const onScroll = () => {
       if (ticking) return;
@@ -253,7 +273,7 @@ export function App() {
               <p className="hero-date pixel">12.28 · 上海</p>
               <h1 className="hero-title">
                 <span className="sr-only">辛苦一年，加个鸡腿！</span>
-                <img className="huazi-img" src={media('huazi-title.webp')} alt="" />
+                <img className="huazi-img" src={media('huazi-title-hd.webp')} alt="" />
               </h1>
               <button
                 type="button"
